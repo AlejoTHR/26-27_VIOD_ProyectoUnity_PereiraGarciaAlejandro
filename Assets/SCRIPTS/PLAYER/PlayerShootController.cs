@@ -34,7 +34,7 @@ public class PlayerShootController : MonoBehaviour
         _input = new InputSystem_Actions();
         _input.Enable();
 
-        CurrentDice = DiceSize.D20;
+        CurrentDice = DiceSize.D4;
     }
 
     public void Shoot()
@@ -60,7 +60,7 @@ public class PlayerShootController : MonoBehaviour
         if (_input.Player.Reload.WasPerformedThisFrame()){
             
             // RANDOM AMMOUNT OF BULLETS
-            Ammo = (int)Random.Range(1f, (float)CurrentDice);
+            Ammo = (int)Random.Range(1f, (float)CurrentDice+1);
 
         }
     }
