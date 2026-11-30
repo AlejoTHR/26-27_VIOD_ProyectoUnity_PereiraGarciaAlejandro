@@ -4,13 +4,14 @@ public class HealthSystem : MonoBehaviour
 {
 
     [Header("Health")]
-    [SerializeField] int HealthCurrent;
-    [SerializeField] int HealthMax;
+    public int HealthCurrent;
+    public int HealthMax;
 
-    [Header("Damage")]
-    [SerializeField] float DamageValue;
-    [SerializeField] float HealingValue;
-    
+    private void Start()
+    {
+        HealthCurrent = HealthMax;
+    }
+
     protected int getHealth(){
         return HealthCurrent;
     }
@@ -18,11 +19,18 @@ public class HealthSystem : MonoBehaviour
         return HealthMax;
     }
     
-    public virtual void ApplyDamage(int OtherHealth) {
-        OtherHealth -= (int)DamageValue;
+    public virtual void ApplyDamage(int DamageValue) {
+        // APPLY DAMAGE
+        HealthCurrent -= DamageValue;
+        // LIMIT DAMAGE TO 0
+        if (HealthCurrent <= 0) HealthCurrent = 0;
     }
-    public virtual void Applyhealing(int OtherHealth) {
-        OtherHealth += (int)HealingValue;
+    public virtual void Applyhealing(int HealingValue) {
+        // APPLY HEALING
+        HealthCurrent += HealingValue;
+        // LIMIT HEALING TO MAX HEALTH
+        if (HealthCurrent >= HealthMax) HealthCurrent = HealthMax;
+
     }
 
 

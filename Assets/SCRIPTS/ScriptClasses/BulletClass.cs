@@ -25,9 +25,10 @@ public class BulletClass : MonoBehaviour
     public DiceSize diceSize;
     public DamageType damageType;
 
-    public virtual void ApplyBulletDDamage() { }
+    public virtual void ApplyBulletDamage() { }
     public virtual void ApplyBulletKnockBack() { }
     public virtual void ApplyBulletEffect() { }
+    public virtual void OnImpact(Collision other) {}
 
     [Header("------PROJECTILE------")]
     public float disappearTime = 5f;
@@ -43,13 +44,6 @@ public class BulletClass : MonoBehaviour
         Destroy(gameObject, disappearTime);
 
     }
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        Destroy(gameObject);
-    }
-
-
 
 
 }

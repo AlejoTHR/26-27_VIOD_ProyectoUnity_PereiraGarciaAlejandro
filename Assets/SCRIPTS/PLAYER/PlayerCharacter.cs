@@ -13,8 +13,8 @@ public class PlayerCharacter : CharacterClass
     PlayerShootController _ShootScript;
 
     [Header("-----PLAYER MOVEMENT------")]
-    public float BackWalkSpeed = 0.5f;
-    public float SideWalkSpeed = 0.75f;
+    public float BackWalkSpeedMultiplier = 0.5f;
+    public float SideWalkSpeedMultiplier = 0.75f;
 
     private void Start()
     {
@@ -41,9 +41,9 @@ public class PlayerCharacter : CharacterClass
         inputDir.y = 0;
 
         //SIDEWARDS | SPEED EQUALS TO 75%
-        if (inputDir.x != 0) inputDir *= SideWalkSpeed;
+        if (inputDir.x != 0) inputDir *= SideWalkSpeedMultiplier;
         // BACKWARDS | SPEED EQUALS TO 50%
-        if (inputDir.z < 0) inputDir *= BackWalkSpeed;
+        if (inputDir.z < 0) inputDir *= BackWalkSpeedMultiplier;
        
         // SET TO LOCAL INSTEAD OF WORLD
         inputDir = transform.TransformDirection(inputDir);
