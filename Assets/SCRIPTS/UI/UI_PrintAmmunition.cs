@@ -13,7 +13,7 @@ public class UI_PrintAmmunition : MonoBehaviour
     private void Update()
     {
 
-        string  printCurrentAmmo = _playerShoot.Ammo.ToString();
+        string  printCurrentAmmo = _playerShoot.CurrentAmmo.ToString();
         UI_AmmoText.text = printCurrentAmmo;
 
 

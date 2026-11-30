@@ -6,8 +6,7 @@ public class PlayerCharacter : CharacterClass
 
     // GET INPUT SYSTEM
     public InputSystem_Actions _input;
-
-    // COMPONENTS
+    // PRIVATE COMPONENTS //
     Rigidbody _rb;
     CapsuleCollider _cpslClldr;
     GroundedDetection _GroundDetetction;
@@ -66,18 +65,11 @@ public class PlayerCharacter : CharacterClass
     }
 
     private void Update(){
-        
         Jump();
-        //SHOOTING
-        _ShootScript.Shoot();
-        _ShootScript.Reload();
-
-
     }
+
     private void FixedUpdate(){
         transform.position += Movement();
-        // REVISAR EN CLASE
-        if (_GroundDetetction.Grounded) JumpCount = 0;
     }
 
 }

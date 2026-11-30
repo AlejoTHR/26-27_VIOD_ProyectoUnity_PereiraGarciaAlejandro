@@ -1,68 +1,60 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class PlayerShootController : MonoBehaviour
 {
     // GET INPUT SYSTEM
     public InputSystem_Actions _input;
 
-    // DICE SIZES
-    public enum DiceSize
-    {
-        D4 = 4,
-        D6 = 6,
-        D8 = 8,
-        D10 = 10,
-        D12 = 12,
-        D20 = 20,
-    }
-
     [Header("------Ammunition------")]
-    public float Ammo;
-    public DiceSize CurrentDice;
+    public float CurrentAmmo;
+    public GameObject[] dicePouch;
 
-    [Header("------Shooting Detection------")]
-    public Transform origin;
+    [Header("------Shooting------")]
+    public Transform _origin;
     public Transform _camera;
-    public float ShootRange;
-    public float ShootRayRadius;
-    public LayerMask Damagable;
-    public bool ShootDetection;
+    public float bulletSpeed;
+    public Vector3 ShootDirection;
 
     private void Start()
     {       
         // ENABLE INPUT SYSTEM
         _input = new InputSystem_Actions();
         _input.Enable();
-
-        CurrentDice = DiceSize.D4;
     }
 
     public void Shoot()
     {
-        if (_input.Player.Shoot.WasPerformedThisFrame() && Ammo > 0)
+        Debug.DrawRay(_origin.position, ShootDirection * 10f, Color.red);
+
+        if (_input.Player.Shoot.WasPerformedThisFrame() && CurrentAmmo > 0) // SHOOT INPUT
         {
-            // RAY CAST
-            RaycastHit hit;
-            ShootDetection = Physics.SphereCast(origin.transform.position, ShootRayRadius, _camera.forward, out hit);
-            if (ShootDetection)
-            {
-                Debug.Log(hit.collider.name);
-            }
+            GameObject bulletShoot = Instantiate(dicePouch[0], _origin.position, _origin.rotation);
+            bulletShoot.GetComponent<Rigidbody>().AddForce(ShootDirection * bulletSpeed);
 
             // AMMO
-            Ammo--;
+            CurrentAmmo--;
         }
     }
 
     public void Reload()
     {
-        // REALOD INPIT
+
+        // REALOD INPUT
         if (_input.Player.Reload.WasPerformedThisFrame()){
-            
+
             // RANDOM AMMOUNT OF BULLETS
-            Ammo = (int)Random.Range(1f, (float)CurrentDice+1);
+            CurrentAmmo = Random.Range(1, (int)dicePouch[0].GetComponent<BulletClass>().diceSize + 1);
+
 
         }
+    }
+
+    private void Update()
+    {
+        transform.TransformDirection(_origin.position);
+        Reload();
+        Shoot();
     }
 
 
