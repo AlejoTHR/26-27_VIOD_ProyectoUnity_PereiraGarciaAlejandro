@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class TestTarget : MonoBehaviour
 {
+    public GameObject _PopUpDmg;
+
     HealthSystem healthSys;
     Collider cllidr;
     public Transform[] _Pieces;
@@ -14,8 +16,6 @@ public class TestTarget : MonoBehaviour
     public float restoreTimerMax;
     public float restoreVelocity;
     public bool destroyed = false;
-
-
 
     private void Start()
     {
@@ -44,7 +44,6 @@ public class TestTarget : MonoBehaviour
 
 
     }
-
     public void DestroyTarget()
     {
         cllidr.enabled = false;
@@ -80,8 +79,11 @@ public class TestTarget : MonoBehaviour
 
         destroyed = false;
         Debug.Log("RESTOREDD");
+    }
 
-
+    public void ShowPopUpDmg()
+    {
+        Instantiate(_PopUpDmg, transform.position, Quaternion.identity, transform);
     }
 
     private void Update()
@@ -98,7 +100,9 @@ public class TestTarget : MonoBehaviour
         {
             StartCoroutine(Restoring());
         }
-        
+
+        ShowPopUpDmg();
+
 
 
     }
