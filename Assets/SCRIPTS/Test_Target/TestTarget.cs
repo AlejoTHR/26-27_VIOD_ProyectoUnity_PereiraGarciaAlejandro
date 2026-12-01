@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class TestTarget : MonoBehaviour
 {
-    public GameObject _PopUpDmg;
 
     HealthSystem healthSys;
     Collider cllidr;
@@ -17,9 +16,14 @@ public class TestTarget : MonoBehaviour
     public float restoreVelocity;
     public bool destroyed = false;
 
-    private void Start()
+    void Awake()
     {
         restoreTimer = restoreTimerMax;
+    }
+
+    private void Start()
+    {
+
         healthSys = GetComponent<HealthSystem>();
         cllidr = GetComponent<BoxCollider>();
 
@@ -61,30 +65,28 @@ public class TestTarget : MonoBehaviour
     {
         yield return new WaitForSeconds(restoreTimerMax);
 
-        Debug.Log("RESTORING");
         for (int i = 0; i < _Pieces.Length; i++)
         {
+            // DEATIVATE AGAIN
+            _Pieces[i].gameObject.GetComponent<Rigidbody>().useGravity = false;
+            _Pieces[i].gameObject.GetComponent<Collider>().enabled = false;
 
+            // MOVE TO ORIGINAL POSITION
             _Pieces[i].transform.position = Vector3.Lerp(_Pieces[i].transform.position, _PiecesOriginalPosition[i], restoreVelocity);
             _Pieces[i].transform.rotation = Quaternion.Lerp(_Pieces[i].transform.rotation, _PiecesOriginalRotation[i], restoreVelocity);
 
-
-            _Pieces[i].gameObject.GetComponent<Rigidbody>().useGravity = false;
-            _Pieces[i].gameObject.GetComponent<Collider>().enabled = false;
         }
-        yield return new WaitForSeconds(restoreTimerMax);
+        yield return new WaitForSeconds(1f);
+
         cllidr.enabled = true;
+
+        destroyed = false;
+
         healthSys.HealthCurrent = healthSys.HealthMax;
         restoreTimer = restoreTimerMax;
 
-        destroyed = false;
-        Debug.Log("RESTOREDD");
     }
 
-    public void ShowPopUpDmg()
-    {
-        Instantiate(_PopUpDmg, transform.position, Quaternion.identity, transform);
-    }
 
     private void Update()
     {   
@@ -100,8 +102,6 @@ public class TestTarget : MonoBehaviour
         {
             StartCoroutine(Restoring());
         }
-
-        ShowPopUpDmg();
 
 
 

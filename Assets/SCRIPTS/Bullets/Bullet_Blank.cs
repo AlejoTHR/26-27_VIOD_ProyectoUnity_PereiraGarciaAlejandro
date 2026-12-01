@@ -8,25 +8,46 @@ public class Bullet_Blank : BulletClass
         BulletStart();
     }
 
-    public override void OnImpact(Collision other)
+    public override void ApplyBulletDamage(Collider hit)
     {
-        // APPLY DAMAGE
-        other.collider.GetComponent<HealthSystem>()?.ApplyDamage((int)DamageValue);
-        Debug.Log(other.collider.GetComponent<HealthSystem>().HealthCurrent);
-       
-    }
-
-    private void OnCollisionEnter(Collision col)
-    {
-        if (col.collider.CompareTag("Enemy"))
+        if (hit.GetComponent<HealthSystem>())
         {
-            Debug.Log(col.collider);
-
-            OnImpact(col);
+            Debug.Log("DAMAGE");
+            hit.GetComponent<HealthSystem>().ApplyDamage((int)DamageValue);
         }
 
-        // DESTROY SELF ON IMPACT
+    }
+    
+    
+    public override void ApplyBulletKnockBack(Collider hit)
+    {
+        if (hit.GetComponent<Rigidbody>())
+        {
+            Debug.Log("KNOCKBACK");
+            hit.GetComponent<Rigidbody>().AddForce(rb.linearVelocity * KnockbackValue);
+        }
+
+    }
+
+
+    public override void OnImpact(Collider hit)
+    {
+        Debug.Log(hit);
+
+        ApplyBulletDamage(hit);
+        ApplyBulletKnockBack(hit);
         Destroy(gameObject);
+
+    }
+
+    private void FixedUpdate()
+    {
+        Collider[] overlaped = Physics.OverlapSphere(transform.position, transform.localScale.x, DetectLayer);
+        if (overlaped.Length > 0)
+        {
+            OnImpact(overlaped[0]);
+        }
+
     }
 
 }

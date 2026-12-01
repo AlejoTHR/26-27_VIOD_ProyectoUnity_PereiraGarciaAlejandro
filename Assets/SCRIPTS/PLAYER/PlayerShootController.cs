@@ -1,6 +1,8 @@
+using System.Collections;
+using System.Collections.Generic;
+using TreeEditor;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class PlayerShootController : MonoBehaviour
 {
@@ -9,7 +11,8 @@ public class PlayerShootController : MonoBehaviour
 
     [Header("------Ammunition------")]
     public float CurrentAmmo;
-    public GameObject[] dicePouch;
+    public List<GameObject> dicePouch = new List<GameObject>();
+    public GameObject loadedDice;
 
     [Header("------Shooting------")]
     public Transform _origin;
@@ -20,17 +23,26 @@ public class PlayerShootController : MonoBehaviour
     public Vector3 objective;
     public LayerMask LayerDetect;
 
+    [Header("------Delay------")]
+    public float reloadTimer;
+    public float reloadTimerMax;
+    public bool isReloading = false;
+
     [Header("------DEVIATION------")]
     public Vector3 forceMin = new Vector3(-1, -1, 50);
     public Vector3 forceMax = new Vector3(1, 1, 100);
+    private void Awake()
+    {
+        reloadTimer = reloadTimerMax;
+    }
 
     public void Shoot()
     {
 
-        if (_input.Player.Shoot.WasPerformedThisFrame() && CurrentAmmo > 0) // SHOOT INPUT
+        if (_input.Player.Shoot.WasPerformedThisFrame() && CurrentAmmo > 0 && !isReloading) // SHOOT INPUT
         {
             // INSTANTIATE
-            GameObject bulletShoot = Instantiate(dicePouch[0], _origin.position, _origin.rotation);
+            GameObject bulletShoot = Instantiate(loadedDice, _origin.position, _origin.rotation);
 
             // PROJECTILE BEHAVIOUR
             bulletShoot.GetComponent<Rigidbody>().AddForce(_camera.forward * bulletSpeed);
@@ -41,38 +53,64 @@ public class PlayerShootController : MonoBehaviour
             // REDUCE AMMO
             CurrentAmmo--;
 
+            if (CurrentAmmo <= 0) // CONSUME DIE WHEN RUNS OUT OF AMMO
+            {
+                loadedDice = null;
+            }
+
         }
     }
+
 
     public void Reload()
-    {
-        // REALOD INPUT
-        if (_input.Player.Reload.WasPerformedThisFrame()){
+    { 
+        /// YOU CAN RELOAD WHENEVER YOU WANT
 
-            // RANDOM AMMOUNT OF BULLETS
-            CurrentAmmo = Random.Range(1, (int)dicePouch[0].GetComponent<BulletClass>().diceSize + 1);
+        // REALOD INPUT ONLY WHEN RAN OUT OF BULLETS
+        if (_input.Player.Reload.WasPerformedThisFrame() && CurrentAmmo <= 0 && dicePouch.Count > 0)
+        {
+            reloadTimer -= Time.deltaTime;
+            isReloading = true;
+
+            if (reloadTimer <= 0 && isReloading)
+            {
+
+                StartCoroutine(ReloadWiggle()); // RELOAD LINE IS IN HERE
+
+                // LOAD DICE FORM POUCH
+                loadedDice = dicePouch[0];
+
+                // CONSUMES DICE FORM POUCH
+                dicePouch.Remove(dicePouch[0]);
+
+                reloadTimer = reloadTimerMax;
+                isReloading = false;
+            }
+
+
+
         }
 
 
     }
-
-    public void Aim()
+    IEnumerator ReloadWiggle()
     {
-        ShootDirection = (_camera.transform.position + _camera.forward * ShootDistance) - _origin.position;
+        transform.position -= transform.up * 0.1f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position += transform.up * 0.1f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position -= transform.up * 0.1f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position += transform.up * 0.1f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position -= transform.up * 0.1f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position += transform.up * 0.1f;
+        yield return new WaitForSeconds(0.1f);
 
-        Debug.DrawRay(_origin.position, ShootDirection * ShootDistance, Color.red);
-        RaycastHit hit;
-        if (Physics.Raycast(_origin.position, _camera.forward, out hit, ShootDistance, LayerDetect))
-        {
-            Debug.DrawRay(_origin.position, ShootDirection * ShootDistance, Color.green);
-            objective = hit.point - _origin.position;
-        }
-        else
-        {
 
-
-        }
-
+        // RANDOM AMMOUNT OF BULLETS BASED ON DICE
+        CurrentAmmo = Random.Range(1, (int)loadedDice.GetComponent<BulletClass>().diceSize + 1);
     }
 
     private void Start()

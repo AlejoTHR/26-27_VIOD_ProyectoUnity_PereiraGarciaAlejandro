@@ -25,14 +25,15 @@ public class BulletClass : MonoBehaviour
     public DiceSize diceSize;
     public DamageType damageType;
 
-    public virtual void ApplyBulletDamage() { }
-    public virtual void ApplyBulletKnockBack() { }
-    public virtual void ApplyBulletEffect() { }
-    public virtual void OnImpact(Collision other) {}
+    public virtual void ApplyBulletDamage(Collider hit) { }
+    public virtual void ApplyBulletKnockBack(Collider hit) { }
+    public virtual void ApplyBulletEffect(Collider hit) { }
+    public virtual void OnImpact(Collider hit) {}
 
     [Header("------PROJECTILE------")]
     public float disappearTime = 5f;
     public Rigidbody rb;
+    public LayerMask DetectLayer;
 
     public virtual void BulletStart()
     {
@@ -45,5 +46,10 @@ public class BulletClass : MonoBehaviour
 
     }
 
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, transform.localScale.x);
+    }
 
 }

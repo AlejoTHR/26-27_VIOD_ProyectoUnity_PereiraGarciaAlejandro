@@ -10,11 +10,15 @@ public class PlayerCharacter : CharacterClass
     Rigidbody _rb;
     CapsuleCollider _cpslClldr;
     GroundedDetection _GroundDetetction;
-    PlayerShootController _ShootScript;
 
     [Header("-----PLAYER MOVEMENT------")]
     public float BackWalkSpeedMultiplier = 0.5f;
     public float SideWalkSpeedMultiplier = 0.75f;
+
+    [Header("-----JUM DETECTION TIMER------")]
+    public float groundDetectionTimer;
+    public float groundDetectionTimerMax;
+
 
     private void Start()
     {
@@ -27,7 +31,6 @@ public class PlayerCharacter : CharacterClass
         _cpslClldr = GetComponent<CapsuleCollider>();
 
         _GroundDetetction = GetComponent<GroundedDetection>();
-        _ShootScript = GetComponent<PlayerShootController>();
 
     }
     public override Vector3 Movement(){
@@ -54,17 +57,19 @@ public class PlayerCharacter : CharacterClass
     public override void Jump()
     {
         // JUMP INPUT
-        if (_input.Player.Jump.WasPressedThisFrame() && JumpCount < JumpCountMax)
-        {
+        if (_input.Player.Jump.WasPressedThisFrame() && _GroundDetetction.Grounded)
+        { 
             // VERTICAL FORCE
             _rb.AddForce(Vector3.up * JumpForce);
-                        
+
             // JUMP COUNT
             JumpCount++;
         }
+
     }
 
     private void Update(){
+        if (_GroundDetetction) JumpCount = 0;
         Jump();
     }
 

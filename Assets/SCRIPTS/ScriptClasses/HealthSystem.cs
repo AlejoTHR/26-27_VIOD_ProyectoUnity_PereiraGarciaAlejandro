@@ -6,6 +6,7 @@ public class HealthSystem : MonoBehaviour
     [Header("Health")]
     public int HealthCurrent;
     public int HealthMax;
+   
 
     private void Start()
     {
