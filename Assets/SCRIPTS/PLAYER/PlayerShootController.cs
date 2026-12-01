@@ -26,7 +26,7 @@ public class PlayerShootController : MonoBehaviour
     [Header("------Delay------")]
     public float reloadTimer;
     public float reloadTimerMax;
-    public bool isReloading = false;
+    public bool isReloading;
 
     [Header("------DEVIATION------")]
     public Vector3 forceMin = new Vector3(-1, -1, 50);
@@ -64,13 +64,12 @@ public class PlayerShootController : MonoBehaviour
 
     public void Reload()
     { 
-        /// YOU CAN RELOAD WHENEVER YOU WANT
-
         // REALOD INPUT ONLY WHEN RAN OUT OF BULLETS
-        if (_input.Player.Reload.WasPerformedThisFrame() && CurrentAmmo <= 0 && dicePouch.Count > 0)
+        if (_input.Player.Reload.WasPerformedThisFrame() && dicePouch.Count > 0)
         {
-            reloadTimer -= Time.deltaTime;
             isReloading = true;
+
+            reloadTimer -= Time.deltaTime;
 
             if (reloadTimer <= 0 && isReloading)
             {
@@ -84,7 +83,6 @@ public class PlayerShootController : MonoBehaviour
                 dicePouch.Remove(dicePouch[0]);
 
                 reloadTimer = reloadTimerMax;
-                isReloading = false;
             }
 
 
@@ -111,6 +109,8 @@ public class PlayerShootController : MonoBehaviour
 
         // RANDOM AMMOUNT OF BULLETS BASED ON DICE
         CurrentAmmo = Random.Range(1, (int)loadedDice.GetComponent<BulletClass>().diceSize + 1);
+        isReloading = false;
+
     }
 
     private void Start()
