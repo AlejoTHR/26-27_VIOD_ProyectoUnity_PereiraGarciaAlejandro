@@ -33,7 +33,7 @@ public class PlayerShootController : MonoBehaviour
             GameObject bulletShoot = Instantiate(dicePouch[0], _origin.position, _origin.rotation);
 
             // PROJECTILE BEHAVIOUR
-            bulletShoot.GetComponent<Rigidbody>().AddForce(objective.normalized * bulletSpeed);
+            bulletShoot.GetComponent<Rigidbody>().AddForce(_camera.forward * bulletSpeed);
 
             // ADD IMPRESCISENESS
             bulletShoot.GetComponent<Rigidbody>().AddRelativeForce(new Vector3(Random.Range(forceMin.x, forceMax.x), Random.Range(forceMin.y, forceMax.y), Random.Range(forceMin.z, forceMax.z)));
@@ -86,7 +86,6 @@ public class PlayerShootController : MonoBehaviour
     private void Update()
     {
 
-        Aim();
         Reload();
         Shoot();
 
