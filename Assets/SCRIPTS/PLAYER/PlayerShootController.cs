@@ -64,8 +64,8 @@ public class PlayerShootController : MonoBehaviour
 
     public void Reload()
     { 
-        // REALOD INPUT ONLY WHEN RAN OUT OF BULLETS
-        if (_input.Player.Reload.WasPerformedThisFrame() && dicePouch.Count > 0)
+        // REALOD INPUT ONLY WHEN RAN OUT OF BULLETS AND IS NOT RELOADING
+        if (_input.Player.Reload.WasPerformedThisFrame() && dicePouch.Count > 0 && !isReloading)
         {
             isReloading = true;
 

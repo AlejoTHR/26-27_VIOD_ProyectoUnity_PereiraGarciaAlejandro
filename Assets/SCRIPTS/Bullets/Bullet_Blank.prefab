@@ -165,7 +165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet_Blank
   DamageValue: 1
   KnockbackValue: 10
-  diceSize: 20
+  diceSize: 6
   damageType: 0
   disappearTime: 5
   rb: {fileID: 0}
