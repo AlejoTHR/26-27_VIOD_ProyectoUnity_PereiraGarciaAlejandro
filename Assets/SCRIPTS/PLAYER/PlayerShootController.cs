@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class PlayerShootController : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class PlayerShootController : MonoBehaviour
     public Vector3 objective;
     public LayerMask LayerDetect;
 
+    // REVISE TO MAKE WITH REAL TIMERS
     [Header("------Delay------")]
     public float reloadTimer;
     public float reloadTimerMax;
@@ -29,10 +31,6 @@ public class PlayerShootController : MonoBehaviour
     [Header("------DEVIATION------")]
     [SerializeField] Vector3 forceMin = new Vector3(-1, -1, 50);
     [SerializeField] Vector3 forceMax = new Vector3(1, 1, 100);
-    private void Awake()
-    {
-        reloadTimer = reloadTimerMax;
-    }
 
     public void Shoot()
     {
@@ -65,32 +63,15 @@ public class PlayerShootController : MonoBehaviour
         // REALOD INPUT ONLY WHEN RAN OUT OF BULLETS AND IS NOT RELOADING
         if (_input.Player.Reload.WasPerformedThisFrame() && dicePouch.Count > 0 && !isReloading)
         {
-            isReloading = true;
-
-            reloadTimer -= Time.deltaTime;
-
-            if (reloadTimer <= 0 && isReloading)
-            {
-
-                StartCoroutine(ReloadWiggle()); // RELOAD LINE IS IN HERE
-
-                // LOAD DICE FORM POUCH
-                loadedDice = dicePouch[0];
-
-                // CONSUMES DICE FORM POUCH
-                dicePouch.Remove(dicePouch[0]);
-
-                reloadTimer = reloadTimerMax;
-            }
-
-
-
+            StartCoroutine(ReloadDelay()); 
         }
 
 
     }
-    IEnumerator ReloadWiggle()
+    IEnumerator ReloadDelay()
     {
+        isReloading = true;
+
         transform.position -= transform.up * 0.1f;
         yield return new WaitForSeconds(0.1f);
         transform.position += transform.up * 0.1f;
@@ -104,11 +85,16 @@ public class PlayerShootController : MonoBehaviour
         transform.position += transform.up * 0.1f;
         yield return new WaitForSeconds(0.1f);
 
+        // LOAD DICE FORM POUCH
+        loadedDice = dicePouch[0];
+        // CONSUMES DICE FORM POUCH
+        dicePouch.Remove(dicePouch[0]);
 
         // RANDOM AMMOUNT OF BULLETS BASED ON DICE
         CurrentAmmo = Random.Range(1, (int)loadedDice.GetComponent<BulletClass>().diceSize + 1);
-        isReloading = false;
 
+        reloadTimer = 0;
+        isReloading = false;
     }
 
     private void Start()
@@ -122,7 +108,10 @@ public class PlayerShootController : MonoBehaviour
 
     private void Update()
     {
+
         Reload();
+
+
         Shoot();
 
 

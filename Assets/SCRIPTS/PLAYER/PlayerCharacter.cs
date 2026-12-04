@@ -1,3 +1,5 @@
+using NUnit.Framework.Constraints;
+using System.Collections;
 using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(CapsuleCollider))]
@@ -7,8 +9,8 @@ public class PlayerCharacter : CharacterClass
     // GET INPUT SYSTEM
     public InputSystem_Actions _input;
     // PRIVATE COMPONENTS //
-    Rigidbody _rb;
-    CapsuleCollider _cpslClldr;
+    Rigidbody rb;
+    CapsuleCollider collider;
     GroundedDetection _GroundDetetction;
 
     [Header("-----PLAYER MOVEMENT------")]
@@ -18,6 +20,11 @@ public class PlayerCharacter : CharacterClass
     [Header("-----JUM DETECTION TIMER------")]
     public float groundDetectionTimer;
     public float groundDetectionTimerMax;
+    [Header("-----JUM DETECTION TIMER------")]
+    public bool isDashing;
+    public float DashForce;
+    public float DashTimer;
+    public float DashTimerMax;
 
 
     private void Start()
@@ -27,11 +34,13 @@ public class PlayerCharacter : CharacterClass
         _input.Enable();
 
         // GET COMPONENTES
-        _rb = GetComponent<Rigidbody>();
-        _cpslClldr = GetComponent<CapsuleCollider>();
+        rb = GetComponent<Rigidbody>();
+        collider = GetComponent<CapsuleCollider>();
 
         _GroundDetetction = GetComponent<GroundedDetection>();
 
+
+        DashTimer = DashTimerMax;
     }
     public override Vector3 Movement(){
 
@@ -60,7 +69,7 @@ public class PlayerCharacter : CharacterClass
         if (_input.Player.Jump.WasPressedThisFrame() && _GroundDetetction.Grounded)
         { 
             // VERTICAL FORCE
-            _rb.AddForce(Vector3.up * JumpForce);
+            rb.AddForce(Vector3.up * JumpForce);
 
             // JUMP COUNT
             JumpCount++;
@@ -68,9 +77,37 @@ public class PlayerCharacter : CharacterClass
 
     }
 
+    public void Dash()
+    {
+        if (_input.Player.Dash.WasPressedThisFrame() && !isDashing)
+        {
+            // DASHING
+            isDashing = true;
+            // FORWARDS / ALSO WHEN STANDING STILl
+            if (Movement().z > 0 || Vector3.Distance(Movement(), Vector3.zero) == 0)
+            {
+                rb.AddRelativeForce(Vector3.forward * DashForce);
+            }
+
+
+
+            StartCoroutine(Dashing());
+
+        }
+    }
+    IEnumerator Dashing()
+    {
+        yield return new WaitForSeconds(DashTimerMax);
+        rb.linearVelocity = Vector3.zero;
+        isDashing = false;
+    }
+
+
     private void Update(){
+        // DETECT MOVEMENT
         if (_GroundDetetction) JumpCount = 0;
         Jump();
+        Dash();
     }
 
     private void FixedUpdate(){
