@@ -81,7 +81,6 @@ public class PlayerCharacter : CharacterClass
     {
         if (_input.Player.Dash.WasPressedThisFrame() && !isDashing)
         {
-
             // DASHING
             isDashing = true;
             // FORWARDS / ALSO WHEN STANDING STILl
@@ -90,8 +89,6 @@ public class PlayerCharacter : CharacterClass
                 rb.AddRelativeForce(Vector3.forward * DashForce);
                 StartCoroutine(Dashing());
             }
-
-
         }
     }
     IEnumerator Dashing()
