@@ -92,7 +92,6 @@ public class PlayerCharacter : CharacterClass
             }
 
 
-
         }
     }
     IEnumerator Dashing()
