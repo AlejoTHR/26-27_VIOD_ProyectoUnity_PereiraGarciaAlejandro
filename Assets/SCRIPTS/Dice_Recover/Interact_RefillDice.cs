@@ -9,9 +9,16 @@ public class Interact_RefillDice : InteractClass
     {
         if (player.GetComponent<PlayerShootController>())
         {
+            Debug.Log(player);
             player.GetComponent<PlayerShootController>().dicePouch.Add(refillDice);
 
         }
+
+    }
+
+    public override void OnContact(Collider hit)
+    {
+        Debug.Log(hit);
 
     }
 
@@ -20,19 +27,22 @@ public class Interact_RefillDice : InteractClass
         playerTag = "Player";
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void Update()
     {
-        if (IsTrigger)
-        {
-            if(other.CompareTag(playerTag))
-            {
-                OnInteract(other);
-            }
-
+        RaycastHit hit;
+        if (Physics.OverlapBox(transform.position, Vector3.one*2f, Quaternion.identity, playerMask)[0] != null){
+            Collider player = Physics.OverlapBox(transform.position, Vector3.one * 2f, Quaternion.identity, playerMask)[0];
+            OnContact(player);
 
         }
 
+       
 
+    }
+
+    private void OnDrawGizmos()
+    { 
+        Gizmos.DrawWireCube(transform.position, Vector3.one * 0.5f);
     }
 
 }
