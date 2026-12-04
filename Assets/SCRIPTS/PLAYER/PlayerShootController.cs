@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using TreeEditor;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -11,7 +10,7 @@ public class PlayerShootController : MonoBehaviour
 
     [Header("------Ammunition------")]
     public float CurrentAmmo;
-    public List<GameObject> dicePouch = new List<GameObject>();
+    public List<GameObject> dicePouch;
     public GameObject loadedDice;
 
     [Header("------Shooting------")]
@@ -29,8 +28,8 @@ public class PlayerShootController : MonoBehaviour
     public bool isReloading;
 
     [Header("------DEVIATION------")]
-    public Vector3 forceMin = new Vector3(-1, -1, 50);
-    public Vector3 forceMax = new Vector3(1, 1, 100);
+    [SerializeField] Vector3 forceMin = new Vector3(-1, -1, 50);
+    [SerializeField] Vector3 forceMax = new Vector3(1, 1, 100);
     private void Awake()
     {
         reloadTimer = reloadTimerMax;
@@ -118,12 +117,12 @@ public class PlayerShootController : MonoBehaviour
         // ENABLE INPUT SYSTEM
         _input = new InputSystem_Actions();
         _input.Enable();
+
     }
 
 
     private void Update()
     {
-
         Reload();
         Shoot();
 

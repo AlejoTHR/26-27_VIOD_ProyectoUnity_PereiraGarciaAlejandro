@@ -8,8 +8,12 @@ public class UI_PrintAmmunition : MonoBehaviour
     [Header("------AMMO------")]
     public PlayerShootController _playerShoot; // REPLACE WITH PLAYER STATS LATER
 
-    public TextMeshProUGUI UI_AmmoText;
+    TextMeshProUGUI UI_AmmoText;
 
+    private void Start()
+    {
+        UI_AmmoText = GetComponent<TextMeshProUGUI>();
+    }
     private void Update()
     {
 
