@@ -81,17 +81,17 @@ public class PlayerCharacter : CharacterClass
     {
         if (_input.Player.Dash.WasPressedThisFrame() && !isDashing)
         {
+
             // DASHING
             isDashing = true;
             // FORWARDS / ALSO WHEN STANDING STILl
             if (Movement().z > 0 || Vector3.Distance(Movement(), Vector3.zero) == 0)
             {
                 rb.AddRelativeForce(Vector3.forward * DashForce);
+                StartCoroutine(Dashing());
             }
 
 
-
-            StartCoroutine(Dashing());
 
         }
     }
@@ -108,6 +108,8 @@ public class PlayerCharacter : CharacterClass
         if (_GroundDetetction) JumpCount = 0;
         Jump();
         Dash();
+        Debug.Log(Movement());
+
     }
 
     private void FixedUpdate(){
