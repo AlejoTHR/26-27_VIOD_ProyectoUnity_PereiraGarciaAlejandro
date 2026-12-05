@@ -19,9 +19,6 @@ public class PlayerCameraRotationXAxis : MonoBehaviour
         // ENABLE INPUT SYSTEM
         _input = new InputSystem_Actions();
         _input.Enable();
-
-        // MOUSE IS CENTERED AND ERASED FROM THE SCREEN
-        Cursor.lockState = CursorLockMode.Locked;
     }
 
     void Update()

@@ -1,16 +1,17 @@
+using System.Runtime.ExceptionServices;
 using UnityEngine;
 
 public class ConfigManager : SingletonClass
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [Header("------CAMERA CONFIG------")]
+    public bool invertCameraX;
+    public bool invertCameraY;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public float sensibilityX;
+    public float sensibilityY;
+    [Header("------SHOOTING CONFIG------")]
+    public bool onlyReloadEmpty;
+
+   // [Header("------AUDIO SETTINGS------")]
+
 }

@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -41,27 +42,37 @@ public class Manager_UI : SingletonClass
     {
         _input = new InputSystem_Actions();
         _input.Enable();
-
-        // SET HUD
+        // FORCE SET HUD
         _pausePanel.gameObject.SetActive(false);
         _configPanel.gameObject.SetActive(false);
-
-        _panelHUD.enabled = true;
+        _panelHUD.gameObject.SetActive(true);
     }
     
-    private void Update()
+    public void LockCursor()
+    {
+        if (IsPaused) Cursor.lockState = CursorLockMode.None;
+
+        else Cursor.lockState = CursorLockMode.Locked;
+    }
+    public void Pause()
     {
         if (_input.Player.Pause.WasPressedThisFrame())
         {
-
             if (!IsPaused){
                 IsPaused = true;
                 PauseGame();
-            }else {
+            }
+            else{
                 IsPaused = false;
                 OnResumeButtonPress();
             }
         }
+    }
+
+    private void Update()
+    {
+        LockCursor();
+        Pause();
     }
 
     public void PauseGame()
@@ -83,7 +94,7 @@ public class Manager_UI : SingletonClass
     public void OnResumeButtonPress()
     {
         Time.timeScale = 1f;
-
+        Debug.Log("RESUME PRESSED");
         _pausePanel.gameObject.SetActive(false);
 
         // ENABLE PLAYER CHARACTER INPUT //
@@ -96,9 +107,12 @@ public class Manager_UI : SingletonClass
 
     public void OnConfigButtonPress()
     {
+        Debug.Log("CONFIG PRESSED");
+
+        _configPanel.gameObject.SetActive(true);
+
         _pausePanel.gameObject.SetActive(false);
 
-        _pausePanel.gameObject.SetActive(true);
 
     }
     #endregion
@@ -106,6 +120,8 @@ public class Manager_UI : SingletonClass
     #region Config Panel
     public void OnExitConfigPress()
     {
+        Debug.Log("EXIT CONFIG PRESSED");
+
         _configPanel.gameObject.SetActive(false);
 
         _pausePanel.gameObject.SetActive(true);
