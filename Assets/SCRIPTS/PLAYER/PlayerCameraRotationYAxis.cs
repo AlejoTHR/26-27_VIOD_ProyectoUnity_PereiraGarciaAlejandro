@@ -12,11 +12,9 @@ public class PlayerCameraRotationYAxis : MonoBehaviour
 
     [Header("------Camera Rotation Y AXIS------")]
     private float MousePosY;
-    public float SensibilityY;
     private float AngleMin = -60;
     private float AngleMax = 60;
     public Transform _cameraTrsfm;
-    public bool InvertCameraY = false;
 
     private void Start()
     {
@@ -30,10 +28,10 @@ public class PlayerCameraRotationYAxis : MonoBehaviour
     {
         // GET MOUSE POSITION * SENSITIVITY
         // LEVER CONTROL
-        if (!InvertCameraY) 
-        MousePosY += -Mouse.current.delta.ReadValue().y * SensibilityY;
+        if (!ConfigManager.Instance.invertCameraY) 
+        MousePosY += -Mouse.current.delta.ReadValue().y * ConfigManager.Instance.sensibilityY;
         // REGULAR CONTROL
-        else MousePosY += Mouse.current.delta.ReadValue().y * SensibilityY;
+        else MousePosY += Mouse.current.delta.ReadValue().y * ConfigManager.Instance.sensibilityY;
     }
 
     private void LateUpdate()

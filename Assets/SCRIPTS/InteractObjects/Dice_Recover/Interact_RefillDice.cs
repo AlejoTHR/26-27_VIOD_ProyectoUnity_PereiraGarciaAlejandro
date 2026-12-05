@@ -9,23 +9,15 @@ public class Interact_RefillDice : InteractClass
     public override void OnContact(Collider player)
     {
         int randomRefill = Random.Range(1,refillDiceAmount+1);
-        if (player.gameObject.GetComponent<PlayerShootController>())
+        if (player.gameObject.GetComponent<DiceKeep>())
         {
             for (int i = 0; i < randomRefill; i++)
             {
-                player.gameObject.GetComponent<PlayerShootController>().dicePouch.Add(refillDice);
+                player.gameObject.GetComponent<DiceKeep>().dicePouch.Add(refillDice);
             }
-
-
         }
 
     }
-
-    private void Start()
-    {
-        detectTag = "Weapon";
-    }
-
 
     private void OnTriggerEnter(Collider player)
     {

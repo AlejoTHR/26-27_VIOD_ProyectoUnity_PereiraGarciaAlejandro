@@ -6,7 +6,7 @@ public class UI_PrintDiceAmount : MonoBehaviour
 
     // SET PLAYER STATS AS NEW SCRIPT PLS
     [Header("------AMMO------")]
-    public PlayerShootController _playerShoot; // REPLACE WITH PLAYER STATS LATER
+    public DiceKeep _diceKeep; // REPLACE WITH PLAYER STATS LATER
 
     TextMeshProUGUI UI_diceAmount;
 
@@ -17,7 +17,7 @@ public class UI_PrintDiceAmount : MonoBehaviour
 
     private void Update()
     {
-        string printCurrentAmmo = _playerShoot.dicePouch.Count.ToString();
+        string printCurrentAmmo = _diceKeep.dicePouch.Count.ToString();
         UI_diceAmount.text = printCurrentAmmo;
     }
 

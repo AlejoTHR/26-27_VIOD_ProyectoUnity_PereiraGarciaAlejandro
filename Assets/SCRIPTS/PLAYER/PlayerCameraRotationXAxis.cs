@@ -4,16 +4,11 @@ using UnityEngine.InputSystem;
 public class PlayerCameraRotationXAxis : MonoBehaviour
 {
     // GOES ON PLAYER //
-
-
     // GET INPUT SYSTEM
     public InputSystem_Actions _input;
 
     [Header("------Camera Rotation X AXIS------")]
     private float MousePosX;
-    public float SensibilityX;
-    public bool InvertCameraX = false;
-
     void Start()
     {
         // ENABLE INPUT SYSTEM
@@ -25,10 +20,10 @@ public class PlayerCameraRotationXAxis : MonoBehaviour
     {
         // GET MOUSE POSITION
         // LEVER CONTROL
-        if (!InvertCameraX)        
-        MousePosX = Mouse.current.delta.ReadValue().x* SensibilityX;
+        if (!ConfigManager.Instance.invertCameraX)        
+        MousePosX = Mouse.current.delta.ReadValue().x * ConfigManager.Instance.sensibilityX;
         // REGULAR CONTROL
-        else MousePosX = -Mouse.current.delta.ReadValue().x* SensibilityX;
+        else MousePosX = -Mouse.current.delta.ReadValue().x * ConfigManager.Instance.sensibilityX;
 
     }
     private void LateUpdate()
@@ -36,6 +31,7 @@ public class PlayerCameraRotationXAxis : MonoBehaviour
         // CAMERA ROTATION RELATIVE TO "MousePosX" AND Y AXIS ROTATION
         transform.Rotate(new Vector3(0, MousePosX, 0));
     }
+
 
 }
 

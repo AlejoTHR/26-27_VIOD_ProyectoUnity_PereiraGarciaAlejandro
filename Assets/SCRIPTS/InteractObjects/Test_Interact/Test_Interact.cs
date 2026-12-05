@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class Test_Interact : InteractClass
 {
-
-
     [Header("------INTERACT EFFECT------")]
     public TextMeshPro interact_text;
 

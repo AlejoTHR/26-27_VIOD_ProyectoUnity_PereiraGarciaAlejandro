@@ -1,16 +1,15 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerShootController : MonoBehaviour
 {
     // GET INPUT SYSTEM
     public InputSystem_Actions _input;
+    public DiceKeep _dicekeep;
+    public PlayerMeleAttack _playerAttack;
 
     [Header("------Ammunition------")]
     public float CurrentAmmo;
-    public List<GameObject> dicePouch = new List<GameObject>();
-    public GameObject loadedDice;
 
     [Header("------Shooting------")]
     public Transform _origin;
@@ -43,10 +42,10 @@ public class PlayerShootController : MonoBehaviour
     public void Shoot()
     {
 
-        if (_input.Player.Shoot.WasPerformedThisFrame() && CurrentAmmo > 0 && !isReloading) // SHOOT INPUT
+        if (_input.Player.Shoot.WasPerformedThisFrame() && CurrentAmmo > 0 && !isReloading && !_playerAttack.isAttaking) // SHOOT INPUT
         {
             // INSTANTIATE
-            GameObject bulletShoot = Instantiate(loadedDice, _origin.position, _origin.rotation);
+            GameObject bulletShoot = Instantiate(_dicekeep.loadedDice, _origin.position, _origin.rotation);
 
             // PROJECTILE BEHAVIOUR
             bulletShoot.GetComponent<Rigidbody>().AddForce(_camera.forward * bulletSpeed);
@@ -59,7 +58,7 @@ public class PlayerShootController : MonoBehaviour
 
             if (CurrentAmmo <= 0) // CONSUME DIE WHEN RUNS OUT OF AMMO
             {
-                loadedDice = null;
+                _dicekeep.loadedDice = null;
             }
 
         }
@@ -67,12 +66,22 @@ public class PlayerShootController : MonoBehaviour
 
 
     public void Reload()
-    { 
-        // REALOD INPUT ONLY WHEN RAN OUT OF BULLETS AND IS NOT RELOADING
-        if (_input.Player.Reload.WasPerformedThisFrame() && dicePouch.Count > 0 && !isReloading)
+    {
+        if (!ConfigManager.Instance.onlyReloadEmpty)
         {
-            StartCoroutine(ReloadDelay()); 
+            if (_input.Player.Reload.WasPerformedThisFrame() && _dicekeep.dicePouch.Count > 0 && !isReloading && !_playerAttack.isAttaking)
+            {
+                StartCoroutine(ReloadDelay());
+            }
         }
+        else
+        {
+            if (_input.Player.Reload.WasPerformedThisFrame() && _dicekeep.dicePouch.Count > 0 && !isReloading && !_playerAttack.isAttaking && CurrentAmmo <=0)
+            {
+                StartCoroutine(ReloadDelay());
+            }
+        }
+
 
 
     }
@@ -94,12 +103,12 @@ public class PlayerShootController : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
 
         // LOAD DICE FORM POUCH
-        loadedDice = dicePouch[0];
+        _dicekeep.loadedDice = _dicekeep.dicePouch[0];
         // CONSUMES DICE FORM POUCH
-        dicePouch.Remove(dicePouch[0]);
+        _dicekeep.dicePouch.Remove(_dicekeep.dicePouch[0]);
 
         // RANDOM AMMOUNT OF BULLETS BASED ON DICE
-        CurrentAmmo = Random.Range(1, (int)loadedDice.GetComponent<BulletClass>().diceSize + 1);
+        CurrentAmmo = Random.Range(1, (int)_dicekeep.loadedDice.GetComponent<BulletClass>().diceSize + 1);
 
         reloadTimer = 0;
         isReloading = false;

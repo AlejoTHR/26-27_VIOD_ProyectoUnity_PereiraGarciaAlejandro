@@ -5,6 +5,7 @@ public class PlayerInteract : MonoBehaviour
     InputSystem_Actions _input;
 
     PlayerCharacter player;
+    public PlayerShootController playerShoot;
 
     [Header("RAY FOR INTERACT")]
     public Transform _camera;
@@ -22,29 +23,32 @@ public class PlayerInteract : MonoBehaviour
 
     public void InteractRay(Collider hitCollider)
     {
-        // DETECTS HIT
-        if (hitCollider != null)
+        Debug.Log(hitCollider);
+        // IF HAS INTERACT CLASS
+        if (hitCollider.GetComponent<InteractClass>())
         {
-            Debug.Log(hitCollider);
-            // IF HAS INTERACT CLASS
-            if (hitCollider.GetComponent<InteractClass>()) 
-            {
-                // CALL INTERAC
-                hitCollider.GetComponent<InteractClass>().OnInteract(player.collider); 
-            }
+            // CALL INTERAC
+            hitCollider.GetComponent<InteractClass>().OnInteract(player.collider);
         }
+
     }
 
     public void Interact()
     {
-        if(_input.Player.Interact.WasPressedThisFrame())
+        if(_input.Player.Interact.WasPressedThisFrame() && !playerShoot.isReloading)
         {
             Debug.DrawRay(_camera.position, _camera.forward * interactDistanceMax, Color.red);
+
             RaycastHit hit;
             if (Physics.Raycast(_camera.transform.position, _camera.forward, out hit, interactDistanceMax, interactLayer))
             {
-                Debug.DrawRay(_camera.position, _camera.forward * interactDistanceMax, Color.green);
-                InteractRay(hit.collider);
+                // DETECTS HIT
+                if (hit.collider != null)
+                {
+                    Debug.DrawRay(_camera.position, _camera.forward * interactDistanceMax, Color.green);
+
+                    InteractRay(hit.collider);
+                }
             }
         }
         
@@ -52,10 +56,8 @@ public class PlayerInteract : MonoBehaviour
         
     }
 
-
     private void Update()
     {
         Interact();
-
     }
 }

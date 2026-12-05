@@ -3,8 +3,20 @@ using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Manager_UI : SingletonClass
+public class Manager_UI : MonoBehaviour
 {
+
+    public static Manager_UI Instance { get; private set; }
+    private void Awake()
+    {
+        // SINGLETON SETTING
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this);
+        }
+        else Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
 
     [Header("------GENERAL------")]
     public bool IsPaused = false;
@@ -27,8 +39,6 @@ public class Manager_UI : SingletonClass
     public Image _configPanel;
     public TextMeshProUGUI _configText;
     public Button _exitConfigButton;
-
-
 
     // INPUT //
     InputSystem_Actions _input;
@@ -138,6 +148,12 @@ public class Manager_UI : SingletonClass
         _pausePanel.gameObject.SetActive(true);
 
     }
+    public void OnDefffaultsPress()
+    {
+        Debug.Log("EXIT CONFIG PRESSED");
+        ConfigManager.Instance.OnSetDeffaults();
+    }
+
     #endregion
 
 
