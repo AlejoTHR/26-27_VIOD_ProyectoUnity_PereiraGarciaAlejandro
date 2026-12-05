@@ -1,5 +1,15 @@
 Agradecimientos:
+
 -Devil's Work.shop
 Set Modelos en 3d de dados
+https://pangamanstudios.itch.io/parlour-dice
+
+
 -Pangaman Studios
 Set de Dados 2d
+https://pangamanstudios.itch.io/parlour-dice
+
+
+-reodesuxz
+Set de Assets Low Poly estilo Western
+https://reodesuxz.itch.io/low-poly-desert-western-pack
