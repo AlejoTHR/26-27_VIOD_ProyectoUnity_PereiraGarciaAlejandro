@@ -1,4 +1,3 @@
-using System.Runtime.ExceptionServices;
 using UnityEngine;
 
 public class ConfigManager : SingletonClass

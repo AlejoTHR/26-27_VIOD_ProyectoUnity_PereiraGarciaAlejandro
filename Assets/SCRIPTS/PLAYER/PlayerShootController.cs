@@ -31,6 +31,15 @@ public class PlayerShootController : MonoBehaviour
     [SerializeField] Vector3 forceMin = new Vector3(-1, -1, 50);
     [SerializeField] Vector3 forceMax = new Vector3(1, 1, 100);
 
+
+    private void Start()
+    {
+        // ENABLE INPUT SYSTEM
+        _input = new InputSystem_Actions();
+        _input.Enable();
+        Cursor.lockState = CursorLockMode.Locked;
+
+    }
     public void Shoot()
     {
 
@@ -94,14 +103,6 @@ public class PlayerShootController : MonoBehaviour
 
         reloadTimer = 0;
         isReloading = false;
-    }
-
-    private void Start()
-    {
-        // ENABLE INPUT SYSTEM
-        _input = new InputSystem_Actions();
-        _input.Enable();
-
     }
 
 

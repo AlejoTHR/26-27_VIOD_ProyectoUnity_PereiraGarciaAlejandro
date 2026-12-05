@@ -48,12 +48,6 @@ public class Manager_UI : SingletonClass
         _panelHUD.gameObject.SetActive(true);
     }
     
-    public void LockCursor()
-    {
-        if (IsPaused) Cursor.lockState = CursorLockMode.None;
-
-        else Cursor.lockState = CursorLockMode.Locked;
-    }
     public void Pause()
     {
         if (_input.Player.Pause.WasPressedThisFrame())
@@ -64,14 +58,13 @@ public class Manager_UI : SingletonClass
             }
             else{
                 IsPaused = false;
-                OnResumeButtonPress();
+                UnPauseGame();     
             }
         }
     }
 
     private void Update()
     {
-        LockCursor();
         Pause();
     }
 
@@ -87,7 +80,24 @@ public class Manager_UI : SingletonClass
         _playerCameraX.enabled = false;
         _playerCameraY.enabled = false;
 
+        Cursor.lockState = CursorLockMode.None;
     }
+    public void UnPauseGame()
+    {
+        Time.timeScale = 1f;
+
+        _pausePanel.gameObject.SetActive(false);
+        _configPanel.gameObject.SetActive(false);
+
+        // DISABLE PLAYER CHARACTER INPUT //
+        _playerControl.enabled = true;
+        _playerShoot.enabled = true;
+        _playerCameraX.enabled = true;
+        _playerCameraY.enabled = true;
+
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
 
     // BUTTON PRESSES //
     #region Pause Panel
@@ -103,6 +113,7 @@ public class Manager_UI : SingletonClass
         _playerCameraX.enabled = true;
         _playerCameraY.enabled = true;
 
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     public void OnConfigButtonPress()
