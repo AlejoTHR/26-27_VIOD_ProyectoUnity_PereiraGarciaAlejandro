@@ -10,7 +10,7 @@ public class PlayerCharacter : CharacterClass
     public InputSystem_Actions _input;
     // PRIVATE COMPONENTS //
     Rigidbody rb;
-    CapsuleCollider collider;
+    public CapsuleCollider collider;
     GroundedDetection _GroundDetetction;
 
     [Header("-----PLAYER MOVEMENT------")]
@@ -38,7 +38,6 @@ public class PlayerCharacter : CharacterClass
         collider = GetComponent<CapsuleCollider>();
 
         _GroundDetetction = GetComponent<GroundedDetection>();
-
 
         DashTimer = DashTimerMax;
     }
@@ -104,7 +103,6 @@ public class PlayerCharacter : CharacterClass
         if (_GroundDetetction) JumpCount = 0;
         Jump();
         Dash();
-        Debug.Log(Movement());
 
     }
 

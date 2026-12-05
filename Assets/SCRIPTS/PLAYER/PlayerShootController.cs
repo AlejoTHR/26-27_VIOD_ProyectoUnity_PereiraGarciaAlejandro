@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public class PlayerShootController : MonoBehaviour
 {
@@ -10,7 +9,7 @@ public class PlayerShootController : MonoBehaviour
 
     [Header("------Ammunition------")]
     public float CurrentAmmo;
-    public List<GameObject> dicePouch;
+    public List<GameObject> dicePouch = new List<GameObject>();
     public GameObject loadedDice;
 
     [Header("------Shooting------")]

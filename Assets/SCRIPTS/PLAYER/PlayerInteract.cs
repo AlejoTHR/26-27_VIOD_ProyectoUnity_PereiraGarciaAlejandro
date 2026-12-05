@@ -4,12 +4,12 @@ public class PlayerInteract : MonoBehaviour
 {
     InputSystem_Actions _input;
 
+    PlayerCharacter player;
+
     [Header("RAY FOR INTERACT")]
     public Transform _camera;
-    public float interactDistance;
     public float interactDistanceMax;
-    public LayerMask PickUpLayer;
-
+    public LayerMask interactLayer;
 
     private void Start()
     {
@@ -17,11 +17,37 @@ public class PlayerInteract : MonoBehaviour
         _input = new InputSystem_Actions();
         _input.Enable();
 
+        player = gameObject.GetComponent<PlayerCharacter>();
     }
+
+    public void InteractRay(Collider hitCollider)
+    {
+        // DETECTS HIT
+        if (hitCollider != null)
+        {
+            Debug.Log(hitCollider);
+            // IF HAS INTERACT CLASS
+            if (hitCollider.GetComponent<InteractClass>()) 
+            {
+                // CALL INTERAC
+                hitCollider.GetComponent<InteractClass>().OnInteract(player.collider); 
+            }
+        }
+    }
+
     public void Interact()
     {
-        RaycastHit hit;
-        Physics.Raycast(transform.position, _camera.forward, interactDistance);
+        if(_input.Player.Interact.WasPressedThisFrame())
+        {
+            Debug.DrawRay(_camera.position, _camera.forward * interactDistanceMax, Color.red);
+            RaycastHit hit;
+            if (Physics.Raycast(_camera.transform.position, _camera.forward, out hit, interactDistanceMax, interactLayer))
+            {
+                Debug.DrawRay(_camera.position, _camera.forward * interactDistanceMax, Color.green);
+                InteractRay(hit.collider);
+            }
+        }
+        
 
         
     }
@@ -32,7 +58,4 @@ public class PlayerInteract : MonoBehaviour
         Interact();
 
     }
-
-
-
 }
