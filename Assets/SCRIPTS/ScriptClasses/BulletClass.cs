@@ -22,6 +22,7 @@ public class BulletClass : MonoBehaviour
     [Header("------Bullet Stats------")]
     public float DamageValue;
     public float KnockbackValue;
+    public float detectionRadius;
     public DiceSize diceSize;
     public DamageType damageType;
 

@@ -42,7 +42,7 @@ public class Bullet_Blank : BulletClass
 
     private void FixedUpdate()
     {
-        Collider[] overlaped = Physics.OverlapSphere(transform.position, transform.localScale.x, DetectLayer);
+        Collider[] overlaped = Physics.OverlapSphere(transform.position, detectionRadius, DetectLayer);
         if (overlaped.Length > 0)
         {
             OnImpact(overlaped[0]);

@@ -89,17 +89,20 @@ public class PlayerShootController : MonoBehaviour
     {
         isReloading = true;
 
-        transform.position -= transform.up * 0.1f;
+        transform.Rotate(new Vector3(0, 0, 45));
+        transform.position -= transform.up * 0.05f;
         yield return new WaitForSeconds(0.1f);
-        transform.position += transform.up * 0.1f;
+        transform.position += transform.up * 0.05f;
         yield return new WaitForSeconds(0.1f);
-        transform.position -= transform.up * 0.1f;
+        transform.position -= transform.up * 0.05f;
         yield return new WaitForSeconds(0.1f);
-        transform.position += transform.up * 0.1f;
+        transform.position += transform.up * 0.05f;
         yield return new WaitForSeconds(0.1f);
-        transform.position -= transform.up * 0.1f;
+        transform.position -= transform.up * 0.05f;
         yield return new WaitForSeconds(0.1f);
-        transform.position += transform.up * 0.1f;
+        transform.position += transform.up * 0.05f;
+        transform.Rotate(new Vector3(0, 0, -45));
+
         yield return new WaitForSeconds(0.1f);
 
         // LOAD DICE FORM POUCH
