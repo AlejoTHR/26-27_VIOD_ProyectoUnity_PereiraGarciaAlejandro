@@ -26,6 +26,7 @@ public class HealthSystem : MonoBehaviour
         // LIMIT DAMAGE TO 0
         if (HealthCurrent <= 0) HealthCurrent = 0;
     }
+
     public virtual void Applyhealing(int HealingValue) {
         // APPLY HEALING
         HealthCurrent += HealingValue;

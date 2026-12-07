@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ConfigManager : MonoBehaviour
+public class Manager_Settings : MonoBehaviour
 {
-    public static ConfigManager Instance { get; private set; }
+    public static Manager_Settings Instance { get; private set; }
     private void Awake()
     {
         // SINGLETON SETTING
@@ -16,10 +16,9 @@ public class ConfigManager : MonoBehaviour
     }
     private void Start()
     {
-        OnSensibilityX();
-        OnSensibilityY();
+        OnSliderSensibilityX();
+        OnSliderSensibilityY();
     }
-
 
     [Header("------CAMERA CONFIG------")]
     public bool invertCameraX;
@@ -53,11 +52,11 @@ public class ConfigManager : MonoBehaviour
     {
         onlyReloadEmpty = _toggleReloadEmpty.isOn;
     }
-    public void OnSensibilityX()
+    public void OnSliderSensibilityX()
     {
         sensibilityX = _sliderSensibilityX.value * sensibilityMultiplier;
     }
-    public void OnSensibilityY()
+    public void OnSliderSensibilityY()
     {
         sensibilityY = _sliderSensibilityY.value * sensibilityMultiplier;
     }

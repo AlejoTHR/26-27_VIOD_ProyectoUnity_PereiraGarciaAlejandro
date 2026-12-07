@@ -30,20 +30,19 @@ public class PlayerShootController : MonoBehaviour
     [SerializeField] Vector3 forceMin = new Vector3(-1, -1, 50);
     [SerializeField] Vector3 forceMax = new Vector3(1, 1, 100);
 
-
-    private void Start()
+    private void Awake()
     {
-        // ENABLE INPUT SYSTEM
-        _input = new InputSystem_Actions();
-        _input.Enable();
-        Cursor.lockState = CursorLockMode.Locked;
-
+        if (Manager_Game.Instance._playerShoot == null)
+        {
+            Manager_Game.Instance._playerShoot = this;
+        }
     }
+
     public void Shoot()
     {
-
-        if (_input.Player.Shoot.WasPerformedThisFrame() && CurrentAmmo > 0 && !isReloading && !_playerAttack.isAttaking) // SHOOT INPUT
+        if (Manager_Input.Instance.input.Player.Shoot.WasPerformedThisFrame() && CurrentAmmo > 0 && !isReloading && !_playerAttack.isAttaking) // SHOOT INPUT
         {
+            StartCoroutine(ShootKnockback());
             // INSTANTIATE
             GameObject bulletShoot = Instantiate(_dicekeep.loadedDice, _origin.position, _origin.rotation);
 
@@ -63,20 +62,27 @@ public class PlayerShootController : MonoBehaviour
 
         }
     }
+    IEnumerator ShootKnockback()
+    {
+        transform.position += -transform.forward*0.05f;
+        yield return new WaitForSeconds(0.05f);
+        transform.position += transform.forward * 0.05f;
+        yield return new WaitForSeconds(0.05f);
 
+    }
 
     public void Reload()
     {
-        if (!ConfigManager.Instance.onlyReloadEmpty)
+        if (!Manager_Settings.Instance.onlyReloadEmpty)
         {
-            if (_input.Player.Reload.WasPerformedThisFrame() && _dicekeep.dicePouch.Count > 0 && !isReloading && !_playerAttack.isAttaking)
+            if (Manager_Input.Instance.input.Player.Reload.WasPerformedThisFrame() && _dicekeep.dicePouch.Count > 0 && !isReloading && !_playerAttack.isAttaking)
             {
                 StartCoroutine(ReloadDelay());
             }
         }
         else
         {
-            if (_input.Player.Reload.WasPerformedThisFrame() && _dicekeep.dicePouch.Count > 0 && !isReloading && !_playerAttack.isAttaking && CurrentAmmo <=0)
+            if (Manager_Input.Instance.input.Player.Reload.WasPerformedThisFrame() && _dicekeep.dicePouch.Count > 0 && !isReloading && !_playerAttack.isAttaking && CurrentAmmo <=0)
             {
                 StartCoroutine(ReloadDelay());
             }
@@ -122,7 +128,6 @@ public class PlayerShootController : MonoBehaviour
     {
 
         Reload();
-
 
         Shoot();
 

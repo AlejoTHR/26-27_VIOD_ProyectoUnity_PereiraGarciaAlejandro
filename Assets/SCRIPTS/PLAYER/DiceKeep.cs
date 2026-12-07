@@ -7,7 +7,10 @@ public class DiceKeep : MonoBehaviour
     public List<GameObject> dicePouch = new List<GameObject>();
     public GameObject loadedDice;
 
+    private void Awake()
+    {
 
+    }
 
 
 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.ComponentModel;
+using System.Data;
 using UnityEngine;
 
 public class PlayerMeleAttack : MonoBehaviour
@@ -7,8 +8,6 @@ public class PlayerMeleAttack : MonoBehaviour
 
     
     public Transform cam;
-
-    public PlayerCharacter player;
     public PlayerShootController _playerShoot;
 
     [Header("------ATTACK DETECTION-------")]
@@ -18,14 +17,8 @@ public class PlayerMeleAttack : MonoBehaviour
     public float attackDetectRadius;
     public LayerMask detect;
     public int dmgValue;
+    public int KnockbackValue;
 
-
-   
-
-    private void Start()
-    {
-        player = GetComponent<PlayerCharacter>();
-    }
 
     public void AttackDetection()
     {
@@ -39,17 +32,26 @@ public class PlayerMeleAttack : MonoBehaviour
             }
         }
     }
+    public void ApplyKnockback(Collider impacted)
+    {
+        if (impacted.GetComponent<Rigidbody>())
+        {
+            ///// KNOCKBACK
+        }
+    }
+
     public void OnImpactEnemy(Collider impacted)
     {
         if (impacted.GetComponent<HealthSystem>())
         {
             impacted.GetComponent<HealthSystem>().ApplyDamage(dmgValue);
         }
+
     }
     public void MeleAttack()
     {
         // INPUT AND IS NOT ATTACKING AND IS NOT RELOADING
-        if (player._input.Player.Attack.WasPressedThisFrame() && !isAttaking && !_playerShoot.isReloading)
+        if (Manager_Input.Instance.input.Player.Attack.WasPressedThisFrame() && !isAttaking && !_playerShoot.isReloading)
         {
             isAttaking = true;
 

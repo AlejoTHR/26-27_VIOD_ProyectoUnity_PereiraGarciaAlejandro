@@ -18,12 +18,10 @@ public class Bullet_Blank : BulletClass
 
     }
     
-    
     public override void ApplyBulletKnockBack(Collider hit)
     {
         if (hit.GetComponent<Rigidbody>())
         {
-            Debug.Log("KNOCKBACK");
             hit.GetComponent<Rigidbody>().AddForce(rb.linearVelocity * KnockbackValue);
         }
 
@@ -32,8 +30,6 @@ public class Bullet_Blank : BulletClass
 
     public override void OnImpact(Collider hit)
     {
-        Debug.Log(hit);
-
         ApplyBulletDamage(hit);
         ApplyBulletKnockBack(hit);
         Destroy(gameObject);

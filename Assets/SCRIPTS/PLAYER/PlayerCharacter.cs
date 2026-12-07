@@ -6,8 +6,6 @@ using UnityEngine;
 public class PlayerCharacter : CharacterClass
 {
 
-    // GET INPUT SYSTEM
-    public InputSystem_Actions _input;
     // PRIVATE COMPONENTS //
     Rigidbody rb;
     public CapsuleCollider collider;
@@ -26,13 +24,19 @@ public class PlayerCharacter : CharacterClass
     public float DashTimer;
     public float DashTimerMax;
 
+    private void Awake()
+    {
+        if (Manager_Game.Instance.Player == null)
+        {
+            Manager_Game.Instance.Player = gameObject;
+            Manager_Game.Instance._playerDices = GetComponent<DiceKeep>();
+            Manager_Game.Instance._playerHealth = GetComponent<HealthSystem>();
+        }
+    }
 
     private void Start()
     {
-        // ENABLE INPUT SYSTEM
-        _input = new InputSystem_Actions();
-        _input.Enable();
-
+        Cursor.lockState = CursorLockMode.Locked;
         // GET COMPONENTES
         rb = GetComponent<Rigidbody>();
         collider = GetComponent<CapsuleCollider>();
@@ -44,7 +48,7 @@ public class PlayerCharacter : CharacterClass
     public override Vector3 Movement(){
 
         // READ PLAYER INPUT AND APLY SPEED
-        Vector3 inputDir = _input.Player.Move.ReadValue<Vector2>() * WalkingSpeed;
+        Vector3 inputDir = Manager_Input.Instance.input.Player.Move.ReadValue<Vector2>() * WalkingSpeed;
         
         // READ "z" AS "y"
         inputDir.z = inputDir.y;
@@ -65,7 +69,7 @@ public class PlayerCharacter : CharacterClass
     public override void Jump()
     {
         // JUMP INPUT
-        if (_input.Player.Jump.WasPressedThisFrame() && _GroundDetetction.Grounded)
+        if (Manager_Input.Instance.input.Player.Jump.WasPressedThisFrame() && _GroundDetetction.Grounded)
         { 
             // VERTICAL FORCE
             rb.AddForce(Vector3.up * JumpForce);
@@ -78,7 +82,7 @@ public class PlayerCharacter : CharacterClass
 
     public void Dash()
     {
-        if (_input.Player.Dash.WasPressedThisFrame() && !isDashing)
+        if (Manager_Input.Instance.input.Player.Dash.WasPressedThisFrame() && !isDashing)
         {
             // DASHING
             isDashing = true;
