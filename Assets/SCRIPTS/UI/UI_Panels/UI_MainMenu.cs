@@ -15,6 +15,10 @@ public class UI_MainMenu : MonoBehaviour
     public UI_CredtisMenu Credits;
     public UI_ConfigPanel Config;
 
+    private void Start()
+    {
+        Cursor.lockState = CursorLockMode.None;
+    }
     public void OnMainCreditsButtonPress()
     {
 

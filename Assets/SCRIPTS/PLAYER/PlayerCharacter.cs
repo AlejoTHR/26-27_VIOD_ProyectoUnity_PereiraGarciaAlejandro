@@ -25,10 +25,11 @@ public class PlayerCharacter : CharacterClass
     public float DashTimerMax;
 
 
+
+
     private void Start()
     {
         Manager_Input.Instance.input.Enable();
-        Cursor.lockState = CursorLockMode.Locked;
 
         // GET COMPONENTES
         rb = GetComponent<Rigidbody>();

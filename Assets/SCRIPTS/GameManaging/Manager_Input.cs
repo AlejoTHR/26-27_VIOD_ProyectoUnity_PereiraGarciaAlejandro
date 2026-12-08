@@ -9,7 +9,7 @@ public class Manager_Input : MonoBehaviour
         // SINGLETON SETTING
         if (Instance != null && Instance != this)
         {
-            Destroy(this);
+            Destroy(gameObject);
         }
         else Instance = this;
         DontDestroyOnLoad(gameObject);

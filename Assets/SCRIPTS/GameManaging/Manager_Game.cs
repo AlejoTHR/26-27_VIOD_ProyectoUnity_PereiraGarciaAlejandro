@@ -12,12 +12,8 @@ public class Manager_Game : MonoBehaviour
 
     private void Awake()
     {
-        // SINGLETON SETTING
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-        }
-        else Instance = this;
+
+        Instance = this;
         DontDestroyOnLoad(gameObject);
     }
 

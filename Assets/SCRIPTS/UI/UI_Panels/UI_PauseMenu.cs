@@ -13,6 +13,11 @@ public class UI_PauseMenu : MonoBehaviour
     public UI_ConfigPanel Config;
     public bool IsPaused = false;
 
+    private void Start()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
     private void Update()
     {
         Pause();
