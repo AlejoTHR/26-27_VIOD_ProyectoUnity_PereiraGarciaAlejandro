@@ -9,4 +9,13 @@ public class UI_CredtisMenu : MonoBehaviour
     public TextMeshProUGUI _creditsTitle;
     public TextMeshProUGUI _creditsText;
     public Button _creditsExit;
+
+    public UI_MainMenu Main;
+
+    public void OnCreditExitButtonPress()
+    {
+        _creditsPanel.gameObject.SetActive(false);
+
+        Main._mainPanel.gameObject.SetActive(true);
+    }
 }

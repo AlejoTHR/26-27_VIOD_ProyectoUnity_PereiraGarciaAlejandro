@@ -30,14 +30,6 @@ public class PlayerShootController : MonoBehaviour
     [SerializeField] Vector3 forceMin = new Vector3(-1, -1, 50);
     [SerializeField] Vector3 forceMax = new Vector3(1, 1, 100);
 
-    private void Awake()
-    {
-        if (Manager_Game.Instance._playerShoot == null)
-        {
-            Manager_Game.Instance._playerShoot = this;
-        }
-    }
-
     public void Shoot()
     {
         if (Manager_Input.Instance.input.Player.Shoot.WasPerformedThisFrame() && CurrentAmmo > 0 && !isReloading && !_playerAttack.isAttaking) // SHOOT INPUT
@@ -73,14 +65,14 @@ public class PlayerShootController : MonoBehaviour
 
     public void Reload()
     {
-        if (!Manager_Settings.Instance.onlyReloadEmpty)
+        if (PlayerPrefs.GetInt("OnOnlyReloadEmpty") == 0)
         {
             if (Manager_Input.Instance.input.Player.Reload.WasPerformedThisFrame() && _dicekeep.dicePouch.Count > 0 && !isReloading && !_playerAttack.isAttaking)
             {
                 StartCoroutine(ReloadDelay());
             }
         }
-        else
+        else if (PlayerPrefs.GetInt("OnOnlyReloadEmpty") == 1)
         {
             if (Manager_Input.Instance.input.Player.Reload.WasPerformedThisFrame() && _dicekeep.dicePouch.Count > 0 && !isReloading && !_playerAttack.isAttaking && CurrentAmmo <=0)
             {

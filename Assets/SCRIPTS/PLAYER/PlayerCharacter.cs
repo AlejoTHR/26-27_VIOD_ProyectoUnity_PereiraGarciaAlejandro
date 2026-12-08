@@ -24,21 +24,12 @@ public class PlayerCharacter : CharacterClass
     public float DashTimer;
     public float DashTimerMax;
 
-    private void Awake()
-    {
-        if (Manager_Game.Instance.Player == null)
-        {
-            Manager_Game.Instance.Player = gameObject;
-            Manager_Game.Instance._playerDices = GetComponent<DiceKeep>();
-            Manager_Game.Instance._playerHealth = GetComponent<HealthSystem>();
-        }
-    }
 
     private void Start()
     {
         Manager_Input.Instance.input.Enable();
-
         Cursor.lockState = CursorLockMode.Locked;
+
         // GET COMPONENTES
         rb = GetComponent<Rigidbody>();
         collider = GetComponent<CapsuleCollider>();

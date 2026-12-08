@@ -14,9 +14,9 @@ public class PlayerCameraRotationXAxis : MonoBehaviour
         // GET MOUSE POSITION
         // LEVER CONTROL
 
-        if (!Manager_Settings.Instance.invertCameraX)  MousePosX = Mouse.current.delta.ReadValue().x * Manager_Settings.Instance.sensibilityX;
+        if (PlayerPrefs.GetInt("OnInvertCameraX") == 0)  MousePosX = Mouse.current.delta.ReadValue().x * PlayerPrefs.GetFloat("OnSliderSensibilityX");
 
-        else MousePosX = -Mouse.current.delta.ReadValue().x * Manager_Settings.Instance.sensibilityX;
+        else if(PlayerPrefs.GetInt("OnInvertCameraX") == 1) MousePosX = -Mouse.current.delta.ReadValue().x * PlayerPrefs.GetFloat("OnSliderSensibilityY");
 
 
     }

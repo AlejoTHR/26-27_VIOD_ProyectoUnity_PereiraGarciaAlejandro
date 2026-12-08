@@ -3,12 +3,19 @@ using UnityEngine;
 
 public class UI_PrintAmmunition : MonoBehaviour
 {
+
+    public UI_HUD HUD;
+    public Manager_Game GameManager;
+    private void Start()
+    {
+        HUD = GetComponent<UI_HUD>();
+    }
     private void Update()
     {
-        if(Manager_Game.Instance._playerShoot != null)
+
+        if(Manager_Game.Instance.Player != null)
         {
-            string printCurrentAmmo = Manager_Game.Instance._playerShoot.CurrentAmmo.ToString();
-            Manager_UI.Instance._HUD._ammoCurrent.text = printCurrentAmmo;
+            HUD._ammoCurrent.text = GameManager._playerShoot.CurrentAmmo.ToString();
         }
 
     }

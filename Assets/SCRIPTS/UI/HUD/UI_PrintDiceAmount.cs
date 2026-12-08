@@ -3,12 +3,20 @@ using UnityEngine;
 
 public class UI_PrintDiceAmount : MonoBehaviour
 {
+
+    public UI_HUD HUD;
+    public Manager_Game GameManager;
+
+    private void Start()
+    {
+        HUD = GetComponent<UI_HUD>();
+    }
     private void Update()
     {
-        if(Manager_Game.Instance._playerDices != null)
+
+        if (Manager_Game.Instance.Player != null)
         {
-            string printCurrentAmmo = Manager_Game.Instance._playerDices.dicePouch.Count.ToString();
-            Manager_UI.Instance._HUD._diceAmount.text = printCurrentAmmo;
+            HUD._diceAmount.text = GameManager._playerDices.dicePouch.Count.ToString();
         }
 
 

@@ -16,9 +16,9 @@ public class PlayerCameraRotationYAxis : MonoBehaviour
     {
         // GET MOUSE POSITION * SENSITIVITY
         // LEVER CONTROL
-        if (!Manager_Settings.Instance.invertCameraY) MousePosY += -Mouse.current.delta.ReadValue().y * Manager_Settings.Instance.sensibilityY;
+        if (PlayerPrefs.GetInt("OnInvertCameraY") == 0) MousePosY += -Mouse.current.delta.ReadValue().y * PlayerPrefs.GetFloat("OnSliderSensibilityY");
 
-        else MousePosY += Mouse.current.delta.ReadValue().y * Manager_Settings.Instance.sensibilityY;
+        else if(PlayerPrefs.GetInt("OnInvertCameraY") == 1) MousePosY += Mouse.current.delta.ReadValue().y * PlayerPrefs.GetFloat("OnSliderSensibilityY");
 
 
     }
