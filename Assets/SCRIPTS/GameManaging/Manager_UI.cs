@@ -133,9 +133,10 @@ public class Manager_UI : MonoBehaviour
     }
     public void OnPauseQuitButtonPress()
     {
+        _HUD._panelHUD.gameObject.SetActive(false);
+        _PauseMenu.gameObject.SetActive(false);
 
         IsOnMainMenu = true;
-        lastPanelOpen.gameObject.SetActive(false);
         Manager_Scene.Instance.GoToMain();
     }
     #endregion

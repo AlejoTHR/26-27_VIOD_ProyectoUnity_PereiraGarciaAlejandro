@@ -36,6 +36,8 @@ public class PlayerCharacter : CharacterClass
 
     private void Start()
     {
+        Manager_Input.Instance.input.Enable();
+
         Cursor.lockState = CursorLockMode.Locked;
         // GET COMPONENTES
         rb = GetComponent<Rigidbody>();
@@ -112,6 +114,13 @@ public class PlayerCharacter : CharacterClass
 
     private void FixedUpdate(){
         transform.position += Movement();
+    }
+
+    private void OnDestroy()
+    {
+        Manager_Input.Instance.input.Player.Disable();
+        Manager_Input.Instance.input.UI.Disable();
+
     }
 
 }

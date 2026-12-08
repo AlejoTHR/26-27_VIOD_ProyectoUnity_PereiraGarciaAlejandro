@@ -3023,6 +3023,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd031dfc5f64eb54c9587f5977258c18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Manager_Input
+  Look: 0
 --- !u!4 &860725392
 Transform:
   m_ObjectHideFlags: 0
@@ -4313,7 +4314,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b482c77a6a4c9f4f951fa57869abcc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Manager_Game
-  _playerReference: {fileID: 0}
+  Player: {fileID: 0}
   _playerHealth: {fileID: 0}
   _playerDices: {fileID: 0}
   _playerShoot: {fileID: 0}
@@ -7478,9 +7479,9 @@ SceneRoots:
   m_Roots:
   - {fileID: 515361294}
   - {fileID: 931247040}
-  - {fileID: 281139703}
   - {fileID: 2002194703}
   - {fileID: 2009650989}
+  - {fileID: 281139703}
   - {fileID: 1937125922}
   - {fileID: 1287604439}
   - {fileID: 860725392}

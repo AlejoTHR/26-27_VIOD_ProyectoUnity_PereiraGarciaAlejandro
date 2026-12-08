@@ -134,5 +134,11 @@ public class PlayerShootController : MonoBehaviour
 
     }
 
+    private void OnDestroy()
+    {
+        Manager_Input.Instance.input.Player.Disable();
+        Manager_Input.Instance.input.UI.Disable();
+    }
+
 
 }
