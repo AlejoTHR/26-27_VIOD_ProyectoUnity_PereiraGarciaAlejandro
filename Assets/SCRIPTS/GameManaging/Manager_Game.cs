@@ -15,7 +15,7 @@ public class Manager_Game : MonoBehaviour
         // SINGLETON SETTING
         if (Instance != null && Instance != this)
         {
-            Destroy(this);
+            Destroy(gameObject);
         }
         else Instance = this;
         DontDestroyOnLoad(gameObject);

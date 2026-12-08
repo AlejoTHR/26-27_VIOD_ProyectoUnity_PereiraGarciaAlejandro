@@ -67,6 +67,7 @@ public class UI_PauseMenu : MonoBehaviour
     }
     public void OnPauseQuitButtonPress()
     {
+        UnPauseGame();
         Manager_Scene.Instance.GoToMain();
     }
 
