@@ -12,7 +12,6 @@ public class Manager_Game : MonoBehaviour
 
     private void Awake()
     {
-
         Instance = this;
         DontDestroyOnLoad(gameObject);
     }
