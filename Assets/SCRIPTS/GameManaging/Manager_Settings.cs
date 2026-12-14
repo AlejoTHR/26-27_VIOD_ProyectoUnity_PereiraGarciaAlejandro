@@ -1,5 +1,5 @@
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
 
 public class Manager_Settings : MonoBehaviour
@@ -11,6 +11,7 @@ public class Manager_Settings : MonoBehaviour
     public float sensibilityMultiplier;
     public float sensibilityXDeff;
     public float sensibilityYDeff;
+    [Header("------CAMERA CONFIG COMPONENTS------")]
     public Toggle _toggleInvertX;
     public Toggle _toggleInvertY;
     public Slider _sliderSensibilityX;
@@ -18,7 +19,19 @@ public class Manager_Settings : MonoBehaviour
 
     [Header("------SHOOTING CONFIG DEFF------")]
     public bool onlyReloadEmptyDeff;
+    [Header("------SHOOTING CONFIG COMPONENTS------")]
     public Toggle _toggleReloadEmpty;
+
+    [Header("------AUDIO CONFIG COMPONENTS------")]
+    public float audioMultiplier;
+    public AudioMixer _Mixer;
+    public Slider _SliderAudioMaster;
+    public Slider _SliderAudioSFX;
+    public Slider _SliderAudioMusic;
+    [Header("------AUDIO CONFIG DEFF------")]
+    public float _AudioMasterDeff;
+    public float _AudioSFXDeff;
+    public float _AudioMusicDeff;
 
 
     private void Start()
@@ -27,28 +40,22 @@ public class Manager_Settings : MonoBehaviour
         _sliderSensibilityX.onValueChanged.AddListener(OnSliderSensibilityX);
         _sliderSensibilityY.onValueChanged.AddListener(OnSliderSensibilityY);
 
+
         _toggleInvertX.onValueChanged.AddListener(OnInvertCameraX);
         _toggleInvertY.onValueChanged.AddListener(OnInvertCameraY);
 
         _toggleReloadEmpty.onValueChanged.AddListener(OnOnlyReloadEmpty);
 
+        _SliderAudioMaster.onValueChanged.AddListener(SetMixerMaster);
+        _SliderAudioMusic.onValueChanged.AddListener(SetMixerMusic);
+        _SliderAudioSFX.onValueChanged.AddListener(SetMixerSFX);
+
         // LOAD ALL PREVIOUS CHANGES
         LoadPreferences();
+
     }
 
-    public void OnOnlyReloadEmpty(bool value)
-    {
-        if (value == true)
-        {
-            _toggleReloadEmpty.isOn = value;
-            PlayerPrefs.SetInt("OnOnlyReloadEmpty", 1);
-        }
-        else
-        {
-            _toggleReloadEmpty.isOn = value;
-            PlayerPrefs.SetInt("OnOnlyReloadEmpty", 0);
-        }
-    }
+    #region CAMERA
     public void OnInvertCameraX(bool value)
     {
         if(value == true)
@@ -86,6 +93,42 @@ public class Manager_Settings : MonoBehaviour
         PlayerPrefs.SetFloat("OnSliderSensibilityY", value * sensibilityMultiplier);
     }
 
+    #endregion
+
+    #region RELOAD
+    public void OnOnlyReloadEmpty(bool value)
+    {
+        if (value == true)
+        {
+            _toggleReloadEmpty.isOn = value;
+            PlayerPrefs.SetInt("OnOnlyReloadEmpty", 1);
+        }
+        else
+        {
+            _toggleReloadEmpty.isOn = value;
+            PlayerPrefs.SetInt("OnOnlyReloadEmpty", 0);
+        }
+    }
+    #endregion
+
+    #region AUDIO
+    public void SetMixerMaster(float volume)
+    {
+        _Mixer.SetFloat("master", volume);
+        PlayerPrefs.SetFloat("master", volume);
+    }
+    public void SetMixerMusic(float volume)
+    {
+        _Mixer.SetFloat("music", volume);
+        PlayerPrefs.SetFloat("music", volume);
+    }
+    public void SetMixerSFX(float volume)
+    {
+        _Mixer.SetFloat("sfx", volume);
+        PlayerPrefs.SetFloat("sfx", volume);
+    }
+
+    #endregion
     public void LoadPreferences()
     {
 
@@ -145,6 +188,18 @@ public class Manager_Settings : MonoBehaviour
             _toggleReloadEmpty.isOn = ToggleReloadValue;
             PlayerPrefs.SetInt("OnOnlyReloadEmpty", 0);
         }
+
+        float MasterVolume = PlayerPrefs.GetFloat("master");
+        _SliderAudioMaster.value = MasterVolume;
+        PlayerPrefs.SetFloat("master", MasterVolume);
+
+        float MusicVolume = PlayerPrefs.GetFloat("music");
+        _SliderAudioMusic.value = MusicVolume;
+        PlayerPrefs.SetFloat("music", MusicVolume);
+
+        float SFXVolume = PlayerPrefs.GetFloat("sfx");
+        _SliderAudioSFX.value = SFXVolume;
+        PlayerPrefs.SetFloat("sfx", SFXVolume);
     }
 
     public void SetPreferencesDeffault()
@@ -152,7 +207,6 @@ public class Manager_Settings : MonoBehaviour
         // SET PALYER PREFB SENSIBILITY X VALUE
         PlayerPrefs.SetFloat("OnSliderSensibilityX", sensibilityXDeff * sensibilityMultiplier);
         _sliderSensibilityX.value = sensibilityXDeff;
-
 
         // SET PALYER PREFB SENSIBILITY Y VALUE
         PlayerPrefs.SetFloat("OnSliderSensibilityY", sensibilityYDeff * sensibilityMultiplier);
@@ -170,7 +224,15 @@ public class Manager_Settings : MonoBehaviour
         _toggleReloadEmpty.isOn = onlyReloadEmptyDeff;
         PlayerPrefs.SetInt("OnOnlyReloadEmpty", 0);
 
-        Debug.Log(_toggleInvertX.isOn + "+" + _toggleInvertY.isOn);
+        _SliderAudioMaster.value = _AudioMasterDeff;
+        PlayerPrefs.SetFloat("master", _AudioMasterDeff);
+
+        _SliderAudioMusic.value = _AudioMusicDeff;
+        PlayerPrefs.SetFloat("music", _AudioMusicDeff);
+
+        _SliderAudioSFX.value = _AudioSFXDeff;
+        PlayerPrefs.SetFloat("sfx", _AudioSFXDeff);
+
     }
 
 

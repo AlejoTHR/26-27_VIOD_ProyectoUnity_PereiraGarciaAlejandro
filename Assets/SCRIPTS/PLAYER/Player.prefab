@@ -100,6 +100,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2302593701645739558}
   - component: {fileID: 7931827351734013547}
+  - component: {fileID: 4199287648793623329}
+  - component: {fileID: 4656903913443195600}
   m_Layer: 6
   m_Name: Weapon
   m_TagString: Weapon
@@ -153,6 +155,120 @@ MonoBehaviour:
   isReloading: 0
   forceMin: {x: -1, y: -1, z: 50}
   forceMax: {x: 1, y: 1, z: 100}
+--- !u!114 &4199287648793623329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4395021521387486724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7bafe99fe0f10e46a8e4d99463b8923, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponAudioController
+  audioSource: {fileID: 0}
+  Weapon_Sounds:
+  - {fileID: 8300000, guid: c06239c158c1cf74aa0ba41185a44890, type: 3}
+  - {fileID: 8300000, guid: fd951e716c3524f4c95b5e03bcacb187, type: 3}
+  - {fileID: 8300000, guid: e4baba258954b76478b92085b9bd5790, type: 3}
+--- !u!82 &4656903913443195600
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4395021521387486724}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -6902618035955874782, guid: 0e4c3ae9da777d240aaed96000d1f426, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &5571880230262953898
 GameObject:
   m_ObjectHideFlags: 0
@@ -310,6 +426,7 @@ GameObject:
   - component: {fileID: 1678714034534703530}
   - component: {fileID: 7672277505349758015}
   - component: {fileID: 1475146570604350697}
+  - component: {fileID: 6406131042654369608}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -529,6 +646,18 @@ MonoBehaviour:
     m_Bits: 128
   dmgValue: 5
   KnockbackValue: 20
+--- !u!114 &6406131042654369608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7439156367606271113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35466d29ae51bc747b40b91e50406090, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAudioController
 --- !u!1 &9055761452407675001
 GameObject:
   m_ObjectHideFlags: 0

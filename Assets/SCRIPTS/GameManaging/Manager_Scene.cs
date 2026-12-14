@@ -7,12 +7,7 @@ public class Manager_Scene : MonoBehaviour
     public static Manager_Scene Instance { get; private set; }
     private void Awake()
     {
-        // SINGLETON SETTING
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-        }
-        else Instance = this;
+        Instance = this;
     }
 
     public void NextLevel()

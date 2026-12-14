@@ -54,6 +54,7 @@ public class UI_PauseMenu : MonoBehaviour
         Manager_Input.Instance.SetInputToPause(true);
 
         _pausePanel.gameObject.SetActive(false);
+        Config._configPanel.gameObject.SetActive(false);
 
         Cursor.lockState = CursorLockMode.Locked;
     }

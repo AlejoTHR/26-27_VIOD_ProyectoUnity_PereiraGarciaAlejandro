@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class ObjectHoverClass : MonoBehaviour
 {
-    protected Rigidbody rb;
-    protected BoxCollider collider;
+    public Rigidbody rb;
+    public Collider collider;
 
     [Header("------HOVER MOVEMENT------")]
     public Transform HoverToA;

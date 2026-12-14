@@ -7,6 +7,7 @@ public class PlayerShootController : MonoBehaviour
     public InputSystem_Actions _input;
     public DiceKeep _dicekeep;
     public PlayerMeleAttack _playerAttack;
+    WeaponAudioController _AudioController;
 
     [Header("------Ammunition------")]
     public float CurrentAmmo;
@@ -30,11 +31,19 @@ public class PlayerShootController : MonoBehaviour
     [SerializeField] Vector3 forceMin = new Vector3(-1, -1, 50);
     [SerializeField] Vector3 forceMax = new Vector3(1, 1, 100);
 
+    private void Start()
+    {
+        _AudioController = GetComponent<WeaponAudioController>();
+    }
+
     public void Shoot()
     {
         if (Manager_Input.Instance.input.Player.Shoot.WasPerformedThisFrame() && CurrentAmmo > 0 && !isReloading && !_playerAttack.isAttaking) // SHOOT INPUT
         {
             StartCoroutine(ShootKnockback());
+
+            _AudioController.PlaySoundShoot();
+
             // INSTANTIATE
             GameObject bulletShoot = Instantiate(_dicekeep.loadedDice, _origin.position, _origin.rotation);
 
@@ -81,11 +90,12 @@ public class PlayerShootController : MonoBehaviour
         }
 
 
-
     }
     IEnumerator ReloadDelay()
     {
         isReloading = true;
+
+        _AudioController.PlaySoundReload();
 
         transform.Rotate(new Vector3(0, 0, 45));
         transform.position -= transform.up * 0.05f;

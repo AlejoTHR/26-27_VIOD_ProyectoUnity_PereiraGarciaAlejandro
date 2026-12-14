@@ -277,8 +277,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "Alejandro Pereira, Enti CFGS VIOD 2\xBA 26-27\n\n-Devil's Work.shop Set
-    Modelos en 3d de dados \r\n\r\n-Pangaman Studios Set de Dados 2d \r\n\r\n-reodesuxz
-    Set de Assets Low Poly estilo Western \n"
+    Modelos en 3d de dados \r\n-Pangaman Studios Set de Dados 2d \r\n-reodesuxz Set
+    de Assets Low Poly estilo Western \nHitsLab Western - Cowboy Western Music\n-Andrew
+    Ros Sounds Weapon Reload\n-FreeSound Comunity from SoundSnap Gunshot with Ricochet\n-FreeSound
+    Comunity from SoundSnap Clock Revolver"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}

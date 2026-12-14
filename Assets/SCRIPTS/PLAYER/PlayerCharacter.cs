@@ -8,7 +8,7 @@ public class PlayerCharacter : CharacterClass
 
     // PRIVATE COMPONENTS //
     Rigidbody rb;
-    public CapsuleCollider collider;
+    public Collider collider;
     GroundedDetection _GroundDetetction;
 
     [Header("-----PLAYER MOVEMENT------")]
@@ -29,8 +29,6 @@ public class PlayerCharacter : CharacterClass
 
     private void Start()
     {
-        Manager_Input.Instance.input.Enable();
-
         // GET COMPONENTES
         rb = GetComponent<Rigidbody>();
         collider = GetComponent<CapsuleCollider>();
