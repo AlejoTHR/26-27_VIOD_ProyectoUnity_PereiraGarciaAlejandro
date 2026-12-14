@@ -13,3 +13,7 @@ https://pangamanstudios.itch.io/parlour-dice
 -reodesuxz
 Set de Assets Low Poly estilo Western
 https://reodesuxz.itch.io/low-poly-desert-western-pack
+
+-HitsLab
+Western - Cowboy Western Music
+https://pixabay.com/music/traditional-country-western-cowboy-western-music-543089/
