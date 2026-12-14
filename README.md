@@ -17,3 +17,7 @@ https://reodesuxz.itch.io/low-poly-desert-western-pack
 -HitsLab
 Western - Cowboy Western Music
 https://pixabay.com/music/traditional-country-western-cowboy-western-music-543089/
+
+-Andrew Ros Sounds from SoundSnap
+Shotgun Reload
+https://www.soundsnap.com/user-name/andrew_ros_sounds
