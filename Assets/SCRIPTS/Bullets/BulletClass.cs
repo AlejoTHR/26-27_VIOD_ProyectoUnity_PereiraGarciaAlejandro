@@ -47,12 +47,13 @@ public class BulletClass : MonoBehaviour
 
     }
 
+/*
     private void OnDrawGizmos()
     {
-        /*
+        
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, transform.localScale.x);
-        */
+        
     }
-
+*/
 }

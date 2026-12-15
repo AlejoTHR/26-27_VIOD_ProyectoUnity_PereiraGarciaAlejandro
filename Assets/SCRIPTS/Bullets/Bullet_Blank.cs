@@ -24,7 +24,6 @@ public class Bullet_Blank : BulletClass
         {
             hit.GetComponent<Rigidbody>().AddForce(rb.linearVelocity * KnockbackValue);
         }
-
     }
 
 
@@ -33,7 +32,6 @@ public class Bullet_Blank : BulletClass
         ApplyBulletDamage(hit);
         ApplyBulletKnockBack(hit);
         Destroy(gameObject);
-
     }
 
     private void FixedUpdate()

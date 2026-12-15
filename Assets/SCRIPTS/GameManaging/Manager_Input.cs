@@ -6,13 +6,7 @@ public class Manager_Input : MonoBehaviour
     public static Manager_Input Instance { get; private set; }
     private void Awake()
     {
-        // SINGLETON SETTING
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-        }
-        else Instance = this;
-        DontDestroyOnLoad(gameObject);
+        Instance = this;
     }
 
     public InputSystem_Actions input;
@@ -23,6 +17,11 @@ public class Manager_Input : MonoBehaviour
         input = new InputSystem_Actions();
         input.Enable();
         Look = true;
+    }
+
+    private void OnDestroy()
+    {
+        input.Disable();
     }
 
     public void SetInput(bool active)

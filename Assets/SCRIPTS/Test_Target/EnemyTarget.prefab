@@ -877,6 +877,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6dc1998c8d18cd1489896c0bb855780e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 986415985928132513}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6dc1998c8d18cd1489896c0bb855780e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3896827299483476878}
     - targetCorrespondingSourceObject: {fileID: -7736467440555216149, guid: 6dc1998c8d18cd1489896c0bb855780e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5943851870049534257}
@@ -4092,8 +4095,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 937856bc6ce7f8048a7ad625c9b4f255, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
-  HealthCurrent: 11
-  HealthMax: 5
+  HealthCurrent: 10
+  HealthMax: 10
 --- !u!65 &6137411567999444355
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4134,6 +4137,19 @@ MonoBehaviour:
   restoreTimerMax: 4
   restoreVelocity: 0.1
   destroyed: 0
+--- !u!114 &3896827299483476878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4990266040672335108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 647a593388256134481859a38a8fe451, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectController
+  burnTickTimers: 
 --- !u!1 &5021397526859181631 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 877642437458290282, guid: 6dc1998c8d18cd1489896c0bb855780e, type: 3}
