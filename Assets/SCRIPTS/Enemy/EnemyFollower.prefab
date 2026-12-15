@@ -180,7 +180,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
   HealthCurrent: 6
   HealthMax: 6
-  Dmg_PopUp: {fileID: 0}
+  Dmg_PopUp: {fileID: 2841413624101173134, guid: 6056a7b1e9611e847bb89fd3ad57805d, type: 3}
 --- !u!114 &2241133434279972650
 MonoBehaviour:
   m_ObjectHideFlags: 0
