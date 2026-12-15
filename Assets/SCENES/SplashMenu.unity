@@ -998,6 +998,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1418837604255388602, guid: 630148ef70a81a2448566da3312296fe, type: 3}
+      propertyPath: m_Value
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 2885799571829864802, guid: 630148ef70a81a2448566da3312296fe, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0.49995
@@ -1005,6 +1009,14 @@ PrefabInstance:
     - target: {fileID: 2885799571829864802, guid: 630148ef70a81a2448566da3312296fe, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2903858805505726403, guid: 630148ef70a81a2448566da3312296fe, type: 3}
+      propertyPath: m_MaxValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2903858805505726403, guid: 630148ef70a81a2448566da3312296fe, type: 3}
+      propertyPath: m_MinValue
+      value: 0.0001
       objectReference: {fileID: 0}
     - target: {fileID: 3703470120685381004, guid: 630148ef70a81a2448566da3312296fe, type: 3}
       propertyPath: m_AnchorMax.x
@@ -1066,6 +1078,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7469407291130653270, guid: 630148ef70a81a2448566da3312296fe, type: 3}
+      propertyPath: m_MaxValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7469407291130653270, guid: 630148ef70a81a2448566da3312296fe, type: 3}
+      propertyPath: m_MinValue
+      value: 0.0001
+      objectReference: {fileID: 0}
     - target: {fileID: 7733620191522317091, guid: 630148ef70a81a2448566da3312296fe, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0.6666667
@@ -1077,6 +1097,14 @@ PrefabInstance:
     - target: {fileID: 7733620191522317091, guid: 630148ef70a81a2448566da3312296fe, type: 3}
       propertyPath: m_AnchorMin.x
       value: 0.6666667
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000853037157725327, guid: 630148ef70a81a2448566da3312296fe, type: 3}
+      propertyPath: m_MaxValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000853037157725327, guid: 630148ef70a81a2448566da3312296fe, type: 3}
+      propertyPath: m_MinValue
+      value: 0.0001
       objectReference: {fileID: 0}
     - target: {fileID: 8750153751454989300, guid: 630148ef70a81a2448566da3312296fe, type: 3}
       propertyPath: m_AnchorMax.x

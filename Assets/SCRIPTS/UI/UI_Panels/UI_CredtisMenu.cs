@@ -11,7 +11,14 @@ public class UI_CredtisMenu : MonoBehaviour
     public Button _creditsExit;
 
     public UI_MainMenu Main;
+    OnButtonClick ClickSound;
 
+
+    private void Start()
+    {
+        ClickSound = GetComponent<OnButtonClick>();
+        _creditsExit.onClick.AddListener(ClickSound.PlayButtonSound);
+    }
     public void OnCreditExitButtonPress()
     {
         _creditsPanel.gameObject.SetActive(false);

@@ -12,10 +12,16 @@ public class UI_PauseMenu : MonoBehaviour
 
     public UI_ConfigPanel Config;
     public bool IsPaused = false;
+    OnButtonClick ClickSound;
 
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
+        ClickSound = GetComponent<OnButtonClick>();
+
+
+        _resumeButton.onClick.AddListener(ClickSound.PlayButtonSound);
+        _configButton.onClick.AddListener(ClickSound.PlayButtonSound);
     }
 
     private void Update()

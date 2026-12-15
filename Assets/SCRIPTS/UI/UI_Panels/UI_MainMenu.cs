@@ -15,9 +15,19 @@ public class UI_MainMenu : MonoBehaviour
     public UI_CredtisMenu Credits;
     public UI_ConfigPanel Config;
 
+    OnButtonClick ClickSound;
+
     private void Start()
     {
         Cursor.lockState = CursorLockMode.None;
+
+        ClickSound = GetComponent<OnButtonClick>();
+
+        _mainPlayButton.onClick.AddListener(ClickSound.PlayButtonSound);
+        _mainConfigButton.onClick.AddListener(ClickSound.PlayButtonSound);
+        _mainCreditsButton.onClick.AddListener(ClickSound.PlayButtonSound);
+        _mainExitButton.onClick.AddListener(ClickSound.PlayButtonSound);
+
     }
     public void OnMainCreditsButtonPress()
     {

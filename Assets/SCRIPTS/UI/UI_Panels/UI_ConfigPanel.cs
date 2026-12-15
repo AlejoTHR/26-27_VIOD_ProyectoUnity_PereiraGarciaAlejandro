@@ -4,8 +4,9 @@ using UnityEngine.UI;
 
 public class UI_ConfigPanel : MonoBehaviour
 {
-    
-    
+
+
+
     [Header("------CONFIG COMPONENTS------")]
     public Image _configPanel;
     public TextMeshProUGUI _configText;
@@ -14,6 +15,15 @@ public class UI_ConfigPanel : MonoBehaviour
     public Image lastPanelOpen;
 
     public Manager_Settings Settings_Manager;
+    OnButtonClick ClickSound;
+
+    private void Start()
+    {
+        ClickSound = GetComponent<OnButtonClick>();
+
+        _configDefaultButton.onClick.AddListener(ClickSound.PlayButtonSound);
+        _configExitButton.onClick.AddListener(ClickSound.PlayButtonSound);
+    }
 
 
     public void OnConfigExitConfigPress()

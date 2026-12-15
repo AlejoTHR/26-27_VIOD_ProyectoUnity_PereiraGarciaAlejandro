@@ -38,6 +38,10 @@ public class PlayerShootController : MonoBehaviour
 
     public void Shoot()
     {
+        if (Manager_Input.Instance.input.Player.Shoot.WasPerformedThisFrame() && CurrentAmmo == 0 && !isReloading && !_playerAttack.isAttaking)
+        {
+            StartCoroutine(SlowReloadDelay());
+        }
         if (Manager_Input.Instance.input.Player.Shoot.WasPerformedThisFrame() && CurrentAmmo > 0 && !isReloading && !_playerAttack.isAttaking) // SHOOT INPUT
         {
             StartCoroutine(ShootKnockback());
@@ -60,8 +64,9 @@ public class PlayerShootController : MonoBehaviour
             {
                 _dicekeep.loadedDice = null;
             }
-
         }
+   
+
     }
     IEnumerator ShootKnockback()
     {
@@ -124,7 +129,54 @@ public class PlayerShootController : MonoBehaviour
         reloadTimer = 0;
         isReloading = false;
     }
+    IEnumerator SlowReloadDelay()
+    {
+        isReloading = true;
 
+        _AudioController.PlaySoundReload();
+
+        transform.Rotate(new Vector3(0, 0, 45));
+        transform.position -= transform.up * 0.05f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position += transform.up * 0.05f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position -= transform.up * 0.05f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position += transform.up * 0.05f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position -= transform.up * 0.05f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position += transform.up * 0.05f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position -= transform.up * 0.05f;
+        yield return new WaitForSeconds(0.1f);
+
+        _AudioController.PlaySoundReload();
+
+        transform.position += transform.up * 0.05f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position -= transform.up * 0.05f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position += transform.up * 0.05f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position -= transform.up * 0.05f;
+        yield return new WaitForSeconds(0.1f);
+        transform.position += transform.up * 0.05f;
+        transform.Rotate(new Vector3(0, 0, -45));
+
+        yield return new WaitForSeconds(0.1f);
+
+        // LOAD DICE FORM POUCH
+        _dicekeep.loadedDice = _dicekeep.dicePouch[0];
+        // CONSUMES DICE FORM POUCH
+        _dicekeep.dicePouch.Remove(_dicekeep.dicePouch[0]);
+
+        // RANDOM AMMOUNT OF BULLETS BASED ON DICE
+        CurrentAmmo = Random.Range(1, (int)_dicekeep.loadedDice.GetComponent<BulletClass>().diceSize + 1);
+
+        reloadTimer = 0;
+        isReloading = false;
+    }
 
     private void Update()
     {

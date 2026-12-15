@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
+using static UnityEngine.Rendering.DebugUI;
 
 public class Manager_Settings : MonoBehaviour
 {
@@ -36,6 +38,7 @@ public class Manager_Settings : MonoBehaviour
 
     private void Start()
     {
+
         // SETS FUNCTION LISTENERS TO OnValueChange EDITOR EVENTS
         _sliderSensibilityX.onValueChanged.AddListener(OnSliderSensibilityX);
         _sliderSensibilityY.onValueChanged.AddListener(OnSliderSensibilityY);
@@ -49,6 +52,8 @@ public class Manager_Settings : MonoBehaviour
         _SliderAudioMaster.onValueChanged.AddListener(SetMixerMaster);
         _SliderAudioMusic.onValueChanged.AddListener(SetMixerMusic);
         _SliderAudioSFX.onValueChanged.AddListener(SetMixerSFX);
+
+
 
         // LOAD ALL PREVIOUS CHANGES
         LoadPreferences();
@@ -114,28 +119,27 @@ public class Manager_Settings : MonoBehaviour
     #region AUDIO
     public void SetMixerMaster(float volume)
     {
-        _Mixer.SetFloat("master", volume);
-        PlayerPrefs.SetFloat("master", volume);
+        _Mixer.SetFloat("master", Mathf.Log10(volume) * 20);
+        PlayerPrefs.SetFloat("master", Mathf.Log10(volume) * 20);
     }
     public void SetMixerMusic(float volume)
     {
-        _Mixer.SetFloat("music", volume);
-        PlayerPrefs.SetFloat("music", volume);
+        _Mixer.SetFloat("music", Mathf.Log10(volume) * 20);
+        PlayerPrefs.SetFloat("music", Mathf.Log10(volume) * 20);
     }
     public void SetMixerSFX(float volume)
     {
-        _Mixer.SetFloat("sfx", volume);
-        PlayerPrefs.SetFloat("sfx", volume);
+        _Mixer.SetFloat("sfx", Mathf.Log10(volume) * 20);
+        PlayerPrefs.SetFloat("sfx", Mathf.Log10(volume) * 20);
     }
 
     #endregion
     public void LoadPreferences()
     {
-
         // SET PALYER PREFB SENSIBILITY X VALUE
         float SliderValueX = PlayerPrefs.GetFloat("OnSliderSensibilityX");
         PlayerPrefs.SetFloat("OnSliderSensibilityX", SliderValueX);
-        _sliderSensibilityX.value = SliderValueX / sensibilityMultiplier;
+        _sliderSensibilityX.value = SliderValueX / sensibilityMultiplier;   
 
 
         // SET PALYER PREFB SENSIBILITY Y VALUE
@@ -190,16 +194,16 @@ public class Manager_Settings : MonoBehaviour
         }
 
         float MasterVolume = PlayerPrefs.GetFloat("master");
-        _SliderAudioMaster.value = MasterVolume;
         PlayerPrefs.SetFloat("master", MasterVolume);
+        _SliderAudioMaster.value = Mathf.Pow(10, MasterVolume / 20f);
 
         float MusicVolume = PlayerPrefs.GetFloat("music");
-        _SliderAudioMusic.value = MusicVolume;
         PlayerPrefs.SetFloat("music", MusicVolume);
+        _SliderAudioMusic.value = Mathf.Pow(10, MusicVolume / 20f);
 
         float SFXVolume = PlayerPrefs.GetFloat("sfx");
-        _SliderAudioSFX.value = SFXVolume;
-        PlayerPrefs.SetFloat("sfx", SFXVolume);
+        PlayerPrefs.SetFloat("sfx", SFXVolume); 
+        _SliderAudioSFX.value = Mathf.Pow(10, SFXVolume / 20f);
     }
 
     public void SetPreferencesDeffault()
@@ -225,13 +229,13 @@ public class Manager_Settings : MonoBehaviour
         PlayerPrefs.SetInt("OnOnlyReloadEmpty", 0);
 
         _SliderAudioMaster.value = _AudioMasterDeff;
-        PlayerPrefs.SetFloat("master", _AudioMasterDeff);
+        PlayerPrefs.SetFloat("master", Mathf.Log10(_AudioMasterDeff) * 20);
 
         _SliderAudioMusic.value = _AudioMusicDeff;
-        PlayerPrefs.SetFloat("music", _AudioMusicDeff);
+        PlayerPrefs.SetFloat("music", Mathf.Log10(_AudioMusicDeff) * 20 );
 
         _SliderAudioSFX.value = _AudioSFXDeff;
-        PlayerPrefs.SetFloat("sfx", _AudioSFXDeff);
+        PlayerPrefs.SetFloat("sfx", Mathf.Log10(_AudioSFXDeff) * 20 );
 
     }
 
