@@ -1243,6 +1243,7 @@ GameObject:
   - component: {fileID: 338358127}
   - component: {fileID: 338358125}
   - component: {fileID: 338358128}
+  - component: {fileID: 338358129}
   m_Layer: 0
   m_Name: D20
   m_TagString: Untagged
@@ -1360,6 +1361,28 @@ Animation:
   m_AnimatePhysics: 0
   m_UpdateMode: 0
   m_CullingType: 0
+--- !u!95 &338358129
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 338358124}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 67a1aab943d048f46b8a6ba19e6f6991, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -2814,6 +2837,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1199269724}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1115231312 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4740531357583701716, guid: 69f48bae0b34c104cbba8ae8bd4cdfe5, type: 3}
+  m_PrefabInstance: {fileID: 5432846334165293982}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f94c5e8a61d0674abfbd2738053b675, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI_HUD
 --- !u!1 &1199269721
 GameObject:
   m_ObjectHideFlags: 0
@@ -2919,6 +2953,7 @@ GameObject:
   - component: {fileID: 1318088887}
   - component: {fileID: 1318088886}
   - component: {fileID: 1318088885}
+  - component: {fileID: 1318088888}
   m_Layer: 0
   m_Name: D6
   m_TagString: Untagged
@@ -3022,6 +3057,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1318088888
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1318088884}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 4946b43b8580f8e4e97773038d2e1201, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1404979868
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4202,6 +4259,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7672277505349758015, guid: becfdefd0ca687b4f8d41ca277652733, type: 3}
+      propertyPath: HUD
+      value: 
+      objectReference: {fileID: 1115231312}
+    - target: {fileID: 7672277505349758015, guid: becfdefd0ca687b4f8d41ca277652733, type: 3}
+      propertyPath: dicePouch.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7672277505349758015, guid: becfdefd0ca687b4f8d41ca277652733, type: 3}
+      propertyPath: 'dicePouch.Array.data[6]'
+      value: 
+      objectReference: {fileID: 7066610684284893929, guid: 8ab6d3531d365144a83388de81ac0cb4, type: 3}
+    - target: {fileID: 7931827351734013547, guid: becfdefd0ca687b4f8d41ca277652733, type: 3}
+      propertyPath: HUD
+      value: 
+      objectReference: {fileID: 1115231312}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4313,6 +4386,14 @@ PrefabInstance:
     - target: {fileID: 3310145533068075315, guid: 69f48bae0b34c104cbba8ae8bd4cdfe5, type: 3}
       propertyPath: m_Name
       value: HUD
+      objectReference: {fileID: 0}
+    - target: {fileID: 4221427726845664035, guid: 69f48bae0b34c104cbba8ae8bd4cdfe5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -36
+      objectReference: {fileID: 0}
+    - target: {fileID: 4221427726845664035, guid: 69f48bae0b34c104cbba8ae8bd4cdfe5, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 61
       objectReference: {fileID: 0}
     - target: {fileID: 4227932507238513845, guid: 69f48bae0b34c104cbba8ae8bd4cdfe5, type: 3}
       propertyPath: GameManager

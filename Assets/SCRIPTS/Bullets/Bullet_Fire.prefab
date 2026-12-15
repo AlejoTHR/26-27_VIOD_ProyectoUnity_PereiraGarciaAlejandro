@@ -163,9 +163,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de1c975226c10684a8d5930d1477369d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet_Fire
-  DamageValue: 2
+  DamageValue: 3
   KnockbackValue: 1
-  detectionRadius: 0.5
+  detectionRadius: 0.4
   diceSize: 6
   damageType: 1
   disappearTime: 5

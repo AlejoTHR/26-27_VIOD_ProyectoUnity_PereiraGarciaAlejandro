@@ -15,6 +15,8 @@ public class Interact_RefillDice : InteractClass
             {
                 player.gameObject.GetComponent<DiceKeep>().dicePouch.Add(refillDice);
             }
+            player.gameObject.GetComponent<DiceKeep>().CountDice();
+            player.gameObject.GetComponent<DiceKeep>().NextDice();
         }
 
     }
