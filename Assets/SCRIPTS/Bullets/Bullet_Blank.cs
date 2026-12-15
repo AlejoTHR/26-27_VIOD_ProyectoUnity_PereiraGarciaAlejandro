@@ -13,7 +13,7 @@ public class Bullet_Blank : BulletClass
         if (hit.GetComponent<HealthSystem>())
         {
             Debug.Log("DAMAGE");
-            hit.GetComponent<HealthSystem>().ApplyDamage((int)DamageValue);
+            hit.GetComponent<HealthSystem>().ApplyDamage((int)DamageValue, Color.white);
         }
 
     }

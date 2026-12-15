@@ -44,7 +44,7 @@ public class PlayerMeleAttack : MonoBehaviour
     {
         if (impacted.GetComponent<HealthSystem>())
         {
-            impacted.GetComponent<HealthSystem>().ApplyDamage(dmgValue);
+            impacted.GetComponent<HealthSystem>().ApplyDamage(dmgValue, Color.white);
         }
 
     }

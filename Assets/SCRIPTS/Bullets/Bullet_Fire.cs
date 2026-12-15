@@ -19,7 +19,7 @@ public class Bullet_Fire : BulletClass
         if (hit.GetComponent<HealthSystem>())
         {
             Debug.Log("DAMAGE");
-            hit.GetComponent<HealthSystem>().ApplyDamage((int)DamageValue);
+            hit.GetComponent<HealthSystem>().ApplyDamage((int)DamageValue, Color.yellow);
         }
     }
 

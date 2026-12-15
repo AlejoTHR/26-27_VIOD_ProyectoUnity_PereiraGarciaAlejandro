@@ -24,7 +24,7 @@ public class HealthSystem : MonoBehaviour
         return HealthMax;
     }
     
-    public virtual void ApplyDamage(int DamageValue) {
+    public virtual void ApplyDamage(int DamageValue, Color color) {
         // APPLY DAMAGE
         HealthCurrent -= DamageValue;
         // LIMIT DAMAGE TO 0
@@ -32,13 +32,21 @@ public class HealthSystem : MonoBehaviour
 
         if(Dmg_PopUp != null && HealthCurrent > 0)
         {
-            PrintDmgPopUp(DamageValue);
+            PrintDmgPopUp(DamageValue, color);
         }
     }
-    public void PrintDmgPopUp(int damage)
+    public virtual void ApplyDamage(int DamageValue)
     {
-        GameObject popUp = Instantiate(Dmg_PopUp, transform.position, Quaternion.identity);
+        // APPLY DAMAGE
+        HealthCurrent -= DamageValue;
+        // LIMIT DAMAGE TO 0
+        if (HealthCurrent <= 0) HealthCurrent = 0;
+    }
+    public void PrintDmgPopUp(int damage, Color color)
+    {
+        GameObject popUp = Instantiate(Dmg_PopUp, transform.position, transform.rotation);
         popUp.GetComponent<TextMesh>().text = damage.ToString();
+        popUp.GetComponent<TextMesh>().color = color;
 
     }
 

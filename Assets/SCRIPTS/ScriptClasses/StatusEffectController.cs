@@ -32,7 +32,7 @@ public class StatusEffectController : MonoBehaviour
             {
                 burnTickTimers[i]--;
             }
-            _healthSys.ApplyDamage(damageValue);
+            _healthSys.ApplyDamage(damageValue, Color.red);
             burnTickTimers.RemoveAll(i => i == 0);
             yield return new WaitForSeconds(tickInterval);
 
