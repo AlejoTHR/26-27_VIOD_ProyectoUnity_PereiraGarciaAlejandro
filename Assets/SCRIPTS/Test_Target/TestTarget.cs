@@ -5,27 +5,22 @@ using UnityEngine;
 public class TestTarget : MonoBehaviour
 {
 
-    HealthSystem healthSys;
-    Collider cllidr;
+    HealthSystem parent_healthSys;
+    Collider parent_collider;
     public Transform[] _Pieces;
     public List<Vector3> _PiecesOriginalPosition;
     public List<Quaternion> _PiecesOriginalRotation;
+    public GameObject TargetFace;
+
 
     public float restoreTimer;
-    public float restoreTimerMax;
-    public float restoreVelocity;
-    public bool destroyed = false;
-
-    void Awake()
-    {
-        restoreTimer = restoreTimerMax;
-    }
+    public float restoreVelocityIndex;
 
     private void Start()
     {
 
-        healthSys = GetComponent<HealthSystem>();
-        cllidr = GetComponent<BoxCollider>();
+        parent_healthSys = GetComponentInParent<HealthSystem>();
+        parent_collider = GetComponentInParent<BoxCollider>();
 
         // SET PIECES
         _Pieces = new Transform[gameObject.transform.childCount];
@@ -50,20 +45,34 @@ public class TestTarget : MonoBehaviour
     }
     public void DestroyTarget()
     {
-        cllidr.enabled = false;
-
-        for (int i = 0; i < _Pieces.Length; i++)
+        // WHEN DESTROYED
+        if (parent_healthSys.HealthCurrent <= 0 )
         {
-            _Pieces[i].gameObject.GetComponent<Rigidbody>().useGravity = true;
-            _Pieces[i].gameObject.GetComponent<Collider>().enabled = true;
-            _Pieces[i].gameObject.GetComponent<Rigidbody>().AddForce(new Vector3(Random.Range(-0.1f,0.1f), Random.Range(-0.1f, 0.1f), Random.Range(-0.1f, 0.1f))); ;
+            // UN SET OTHERS
+            TargetFace.gameObject.SetActive(false);
+            parent_collider.enabled = false;
+
+            // SET THIS
+            gameObject.SetActive(true);
+
+            for (int i = 0; i < _Pieces.Length; i++)
+            {
+                _Pieces[i].gameObject.GetComponent<Rigidbody>().useGravity = true;
+
+                _Pieces[i].gameObject.GetComponent<Collider>().enabled = true;
+
+                _Pieces[i].gameObject.GetComponent<Rigidbody>().AddForce(new Vector3(Random.Range(-0.1f, 0.1f), Random.Range(-0.1f, 0.1f), Random.Range(-0.1f, 0.1f))); ;
+            }
+
+            Destroy(parent_collider.gameObject, 10f);
         }
+    } 
 
-    }
 
+    /*
     IEnumerator Restoring()
     {
-        yield return new WaitForSeconds(restoreTimerMax);
+        yield return new WaitForSeconds(restoreTimer);
 
         for (int i = 0; i < _Pieces.Length; i++)
         {
@@ -72,39 +81,33 @@ public class TestTarget : MonoBehaviour
             _Pieces[i].gameObject.GetComponent<Collider>().enabled = false;
 
             // MOVE TO ORIGINAL POSITION
-            _Pieces[i].transform.position = Vector3.Lerp(_Pieces[i].transform.position, _PiecesOriginalPosition[i], restoreVelocity);
-            _Pieces[i].transform.rotation = Quaternion.Lerp(_Pieces[i].transform.rotation, _PiecesOriginalRotation[i], restoreVelocity);
-
+            _Pieces[i].transform.position = Vector3.Lerp(_Pieces[i].transform.position, _PiecesOriginalPosition[i], restoreVelocityIndex);
+            _Pieces[i].transform.rotation = Quaternion.Lerp(_Pieces[i].transform.rotation, _PiecesOriginalRotation[i], restoreVelocityIndex);
         }
+
         yield return new WaitForSeconds(1f);
 
-        cllidr.enabled = true;
+        for (int i = 0; i < _Pieces.Length; i++)
+        {
+            // MOVE TO ORIGINAL POSITION
+            _Pieces[i].transform.position = _PiecesOriginalPosition[i];
+            _Pieces[i].transform.rotation = _PiecesOriginalRotation[i];
+        }
 
-        destroyed = false;
+        TargetFace.gameObject.SetActive(true);
 
-        healthSys.HealthCurrent = healthSys.HealthMax;
-        restoreTimer = restoreTimerMax;
+        gameObject.SetActive(false);
+
+        parent_collider.enabled = true;
+
+        parent_healthSys.HealthCurrent = parent_healthSys.HealthMax;
 
     }
-
+    */
 
     private void Update()
     {   
-        // WHEN DESTROYED
-        if(healthSys.HealthCurrent <= 0 && !destroyed)
-        {
-            DestroyTarget();
-
-            destroyed = true;
-        }
-
-        if (destroyed)
-        {
-            StartCoroutine(Restoring());
-        }
-
-
-
+        DestroyTarget();
     }
 
 

@@ -15,14 +15,6 @@ public class HealthSystem : MonoBehaviour
     {
         HealthCurrent = HealthMax;
     }
-
-
-    protected int getHealth(){
-        return HealthCurrent;
-    }
-    protected int getMaxHealth(){
-        return HealthMax;
-    }
     
     public virtual void ApplyDamage(int DamageValue, Color color) {
         // APPLY DAMAGE
@@ -35,12 +27,17 @@ public class HealthSystem : MonoBehaviour
             PrintDmgPopUp(DamageValue, color);
         }
     }
-    public virtual void ApplyDamage(int DamageValue)
-    {
+    public virtual void ApplyDamage(int DamageValue){
         // APPLY DAMAGE
         HealthCurrent -= DamageValue;
         // LIMIT DAMAGE TO 0
         if (HealthCurrent <= 0) HealthCurrent = 0;
+    }
+    public virtual void Applyhealing(int HealingValue) {
+        // APPLY HEALING
+        HealthCurrent += HealingValue;
+        // LIMIT HEALING TO MAX HEALTH
+        if (HealthCurrent >= HealthMax) HealthCurrent = HealthMax;
     }
     public void PrintDmgPopUp(int damage, Color color)
     {
@@ -50,13 +47,7 @@ public class HealthSystem : MonoBehaviour
 
     }
 
-    public virtual void Applyhealing(int HealingValue) {
-        // APPLY HEALING
-        HealthCurrent += HealingValue;
-        // LIMIT HEALING TO MAX HEALTH
-        if (HealthCurrent >= HealthMax) HealthCurrent = HealthMax;
 
-    }
 
 
 

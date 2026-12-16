@@ -47,7 +47,7 @@ public class BulletClass : MonoBehaviour
 
     }
 
-/*
+
     private void OnDrawGizmos()
     {
         
@@ -55,5 +55,5 @@ public class BulletClass : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, transform.localScale.x);
         
     }
-*/
+
 }

@@ -90,12 +90,12 @@ public class Manager_Settings : MonoBehaviour
     public void OnSliderSensibilityX(float value)
     {
         _sliderSensibilityX.value = value;
-        PlayerPrefs.SetFloat("OnSliderSensibilityX", value * sensibilityMultiplier);
+        PlayerPrefs.SetFloat("OnSliderSensibilityX", value);
     }
     public void OnSliderSensibilityY(float value)
     {
         _sliderSensibilityY.value = value;
-        PlayerPrefs.SetFloat("OnSliderSensibilityY", value * sensibilityMultiplier);
+        PlayerPrefs.SetFloat("OnSliderSensibilityY", value);
     }
 
     #endregion
@@ -139,13 +139,13 @@ public class Manager_Settings : MonoBehaviour
         // SET PALYER PREFB SENSIBILITY X VALUE
         float SliderValueX = PlayerPrefs.GetFloat("OnSliderSensibilityX");
         PlayerPrefs.SetFloat("OnSliderSensibilityX", SliderValueX);
-        _sliderSensibilityX.value = SliderValueX / sensibilityMultiplier;   
+        _sliderSensibilityX.value = SliderValueX;   
 
 
         // SET PALYER PREFB SENSIBILITY Y VALUE
         float SlidervalueY = PlayerPrefs.GetFloat("OnSliderSensibilityY");
         PlayerPrefs.SetFloat("OnSliderSensibilityY", SlidervalueY);
-        _sliderSensibilityY.value = SlidervalueY / sensibilityMultiplier;
+        _sliderSensibilityY.value = SlidervalueY;
 
 
         // SET PALYER PREFB INVERT X VALUE
@@ -209,11 +209,11 @@ public class Manager_Settings : MonoBehaviour
     public void SetPreferencesDeffault()
     {
         // SET PALYER PREFB SENSIBILITY X VALUE
-        PlayerPrefs.SetFloat("OnSliderSensibilityX", sensibilityXDeff * sensibilityMultiplier);
+        PlayerPrefs.SetFloat("OnSliderSensibilityX", sensibilityXDeff);
         _sliderSensibilityX.value = sensibilityXDeff;
 
         // SET PALYER PREFB SENSIBILITY Y VALUE
-        PlayerPrefs.SetFloat("OnSliderSensibilityY", sensibilityYDeff * sensibilityMultiplier);
+        PlayerPrefs.SetFloat("OnSliderSensibilityY", sensibilityYDeff);
         _sliderSensibilityY.value = sensibilityYDeff;
 
         // SET PALYER PREFB INVERT X VALUE

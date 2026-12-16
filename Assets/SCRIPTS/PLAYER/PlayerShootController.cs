@@ -35,9 +35,13 @@ public class PlayerShootController : MonoBehaviour
 
     [Header("------UI-------")]
     public UI_HUD HUD;
+    [Header("------PARTICLES------")]
+    public ParticleSystem _shotParticle;
+
 
     private void Start()
     {
+
         _AudioController = GetComponent<WeaponAudioController>();
 
         SetAmmo();
@@ -53,6 +57,7 @@ public class PlayerShootController : MonoBehaviour
         }
         if (Manager_Input.Instance.input.Player.Shoot.WasPerformedThisFrame() && CurrentAmmo > 0 && !isReloading && !_playerAttack.isAttaking) // SHOOT INPUT
         {
+            _shotParticle.Play();
 
             StartCoroutine(ShootKnockback());
 

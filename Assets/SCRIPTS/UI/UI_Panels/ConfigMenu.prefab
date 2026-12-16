@@ -162,8 +162,8 @@ MonoBehaviour:
   invertCameraXDeff: 0
   invertCameraYDeff: 0
   sensibilityMultiplier: 0.1
-  sensibilityXDeff: 7
-  sensibilityYDeff: 7
+  sensibilityXDeff: 0.7
+  sensibilityYDeff: 0.7
   _toggleInvertX: {fileID: 3701028486234370795}
   _toggleInvertY: {fileID: 1197759703745417818}
   _sliderSensibilityX: {fileID: 1895470589936345916}
@@ -175,9 +175,9 @@ MonoBehaviour:
   _SliderAudioMaster: {fileID: 2903858805505726403}
   _SliderAudioSFX: {fileID: 8000853037157725327}
   _SliderAudioMusic: {fileID: 7469407291130653270}
-  _AudioMasterDeff: 1
-  _AudioSFXDeff: 1
-  _AudioMusicDeff: 1
+  _AudioMasterDeff: 0.7
+  _AudioSFXDeff: 0.7
+  _AudioMusicDeff: 0.7
 --- !u!1 &590405828446004268
 GameObject:
   m_ObjectHideFlags: 0
@@ -2631,7 +2631,7 @@ MonoBehaviour:
   m_MinValue: 0.0001
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0.8
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
@@ -3395,7 +3395,7 @@ MonoBehaviour:
   m_MinValue: 0.0001
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0.8
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
@@ -3935,7 +3935,7 @@ MonoBehaviour:
   m_MinValue: 0.0001
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 1
+  m_Value: 0.8
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
@@ -4189,10 +4189,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 5352509969080374354}
   m_HandleRect: {fileID: 3703470120685381004}
   m_Direction: 0
-  m_MinValue: 1
-  m_MaxValue: 10
-  m_WholeNumbers: 1
-  m_Value: 7
+  m_MinValue: 0.01
+  m_MaxValue: 1
+  m_WholeNumbers: 0
+  m_Value: 0.8
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
@@ -4367,10 +4367,10 @@ MonoBehaviour:
   m_FillRect: {fileID: 5500354642292450042}
   m_HandleRect: {fileID: 7733620191522317091}
   m_Direction: 0
-  m_MinValue: 1
-  m_MaxValue: 10
-  m_WholeNumbers: 1
-  m_Value: 7
+  m_MinValue: 0.01
+  m_MaxValue: 1
+  m_WholeNumbers: 0
+  m_Value: 0.8
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
