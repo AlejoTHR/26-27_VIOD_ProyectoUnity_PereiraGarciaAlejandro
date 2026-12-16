@@ -9,6 +9,14 @@ public class DiceKeep : MonoBehaviour
     public int DiceBlank;
     public int DiceFire;
 
+
+    /// <summary>
+    /// 
+    ///  HACER ARRAY DE INDICES PARA EL SISTEMA DE BALAS Y RECARGAS
+    /// 
+    /// </summary>
+
+
     public UI_HUD HUD;
     private void Awake()
     {

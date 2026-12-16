@@ -22,6 +22,10 @@ public class PlayerShootController : MonoBehaviour
     public Vector3 objective;
     public LayerMask LayerDetect;
 
+    [Header("------AIM------")]
+    public Vector3 realAim;
+    public float aimDistance;
+
     // REVISE TO MAKE WITH REAL TIMERS
     [Header("------Delay------")]
     public float reloadTimer;
@@ -47,6 +51,12 @@ public class PlayerShootController : MonoBehaviour
         SetAmmo();
     }
 
+
+    public void Aim()
+    {
+
+
+    }
 
     public void Shoot()
     {
@@ -101,7 +111,6 @@ public class PlayerShootController : MonoBehaviour
         {
             if (Manager_Input.Instance.input.Player.Reload.WasPerformedThisFrame() && _dicekeep.dicePouch.Count > 0 && !isReloading && !_playerAttack.isAttaking)
             {
-                if (CurrentAmmo > 0) CurrentAmmo = 0;
                 StartCoroutine(ReloadDelay());
             }
         }
@@ -109,7 +118,6 @@ public class PlayerShootController : MonoBehaviour
         {
             if (Manager_Input.Instance.input.Player.Reload.WasPerformedThisFrame() && _dicekeep.dicePouch.Count > 0 && !isReloading && !_playerAttack.isAttaking && CurrentAmmo <=0)
             {
-                if (CurrentAmmo > 0) CurrentAmmo = 0;
                 StartCoroutine(ReloadDelay());
             }
         }
@@ -119,6 +127,12 @@ public class PlayerShootController : MonoBehaviour
     IEnumerator ReloadDelay()
     {
         isReloading = true;
+
+        if (CurrentAmmo > 0) {
+            CurrentAmmo = 0;
+            SetAmmo();
+        }
+
 
         _AudioController.PlaySoundReload();
 
@@ -137,7 +151,6 @@ public class PlayerShootController : MonoBehaviour
 
         if (SlowReload)
         {
-
             _AudioController.PlaySoundReload();
 
             yield return new WaitForSeconds(0.1f);
@@ -185,12 +198,16 @@ public class PlayerShootController : MonoBehaviour
 
     }
 
+
     private void Update()
     {
+
+        Aim();
 
         Reload();
 
         Shoot();
+        
 
 
     }
