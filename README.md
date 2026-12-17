@@ -29,3 +29,7 @@ https://pixabay.com/sound-effects/film-special-effects-ricochet-2-101553/
 -FreeSound Comunity from SoundSnap
 Clock Revolver
 https://pixabay.com/sound-effects/search/revolver/
+
+-Pixabay Fresound Community 
+Dice roll
+https://pixabay.com/sound-effects/film-special-effects-dice-95077/
