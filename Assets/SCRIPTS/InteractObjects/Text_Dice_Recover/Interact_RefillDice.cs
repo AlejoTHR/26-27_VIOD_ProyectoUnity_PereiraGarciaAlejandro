@@ -6,6 +6,14 @@ public class Interact_RefillDice : InteractClass
     public GameObject refillDice;
     public int refillDiceAmount;
 
+    [Header("-----GAME FEEL------")]
+    public GameObject parent;
+    AudioSource Audio;
+    private void Start()
+    {
+        Audio = GetComponent<AudioSource>();
+    }
+
     public override void OnContact(Collider player)
     {
         int randomRefill = Random.Range(1,refillDiceAmount+1);
@@ -17,8 +25,10 @@ public class Interact_RefillDice : InteractClass
             }
             player.gameObject.GetComponent<DiceKeep>().CountDice();
             player.gameObject.GetComponent<DiceKeep>().NextDice();
-        }
 
+            Audio.Play();
+            Destroy(parent,0.8f);
+        }
     }
 
     private void OnTriggerEnter(Collider player)
@@ -27,10 +37,12 @@ public class Interact_RefillDice : InteractClass
         {
             OnContact(player);
         }
-
-
     }
 
+    private void OnDestroy()
+    {
+        Tutorial.Instance.hasCollect = true;
+    }
 
     private void OnDrawGizmos()
     { 

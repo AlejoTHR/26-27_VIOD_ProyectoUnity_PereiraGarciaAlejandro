@@ -1,72 +1,242 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Tutorial : MonoBehaviour
 {
-    public bool hasMoved_A;
-    public bool hasMoved_S;
-    public bool hasMoved_D;
-    public bool hasMoved_W;
-    public bool hasJumped;
-    public bool Tutorial1;
-    public bool Tutorial2;
-
-    public bool StepMoveCompleted;
-
-    public DialogueClass[] TUTORIAL_Steps;
-
-    public void StartTutorialMove()
+    public static Tutorial Instance;
+    private void Awake()
     {
-        Manager_Dialog.Instance.StartDialogue(TUTORIAL_Steps[0]);
-    }
-    public void StartTutorialAim()
-    {
-        Manager_Dialog.Instance.StartDialogue(TUTORIAL_Steps[1]);
+        Instance = this;
     }
 
-    private void Start()
+    [Header("------Spawn Bulleyes------")]
+    public BulleyeController _bulleye;
+    public Image _Finish;
+    public Image _HUD;
+    public Image _Instructions;
+    public TextMeshProUGUI _FinishText;
+    public TextMeshProUGUI _TutorialTimer;
+
+    [Header("------UI COMPONENTS------")]
+    public TextMeshProUGUI move;
+    public TextMeshProUGUI jump;
+    public TextMeshProUGUI reload;
+    public TextMeshProUGUI attack;
+    public TextMeshProUGUI shoot;
+    public TextMeshProUGUI dash;
+    public TextMeshProUGUI collect;
+    public TextMeshProUGUI AllSet;
+
+    [Header("------BOOLEANS------")]
+    public bool hasW;
+    public bool hasA;
+    public bool hasD;
+    public bool hasS;
+    public bool hasJump;
+    public bool hasShoot;
+    public bool hasDash;
+    public bool hasReload;
+    public bool hasAttack;
+    public bool hasCollect;
+    public bool allSet;
+    public bool finishControls;
+
+    public bool SetMove;
+    public bool SetJump;
+    public bool SetShoot;
+    public bool SetAttack;
+    public bool SetDash;
+    public bool SetCollect;
+    public bool SetReloads;
+        
+    public void SetText(TextMeshProUGUI text, string newText)
     {
-        Cursor.lockState = CursorLockMode.None;
-        StartTutorialMove();
+        StartCoroutine(TextAnim(text, newText));
+        text.color = Color.green;
+    }
+
+    IEnumerator TextAnim(TextMeshProUGUI text, string newText)
+    {
+        // ALPHA ANIM
+        yield return new WaitForSeconds(0.1f);
+        text.alpha -= 10;
+        yield return new WaitForSeconds(0.1f);
+        text.alpha -= 10; 
+        yield return new WaitForSeconds(0.1f);
+        text.alpha -= 10;
+        yield return new WaitForSeconds(0.1f);
+        text.alpha -= 10;
+
+        text.text = newText;
+
+        text.alpha += 10;
+        yield return new WaitForSeconds(0.1f);
+        text.alpha += 10;
+        yield return new WaitForSeconds(0.1f);
+        text.alpha += 10;
+        yield return new WaitForSeconds(0.1f);
+        text.alpha += 10;
+    }
+
+
+    public void CheckMove()
+    {
+        if (Manager_Input.Instance.input.Player.Move.ReadValue<Vector2>().x > 0) hasD = true;
+        if (Manager_Input.Instance.input.Player.Move.ReadValue<Vector2>().x < 0) hasA = true;
+        if (Manager_Input.Instance.input.Player.Move.ReadValue<Vector2>().y > 0) hasW = true;
+        if (Manager_Input.Instance.input.Player.Move.ReadValue<Vector2>().y < 0) hasS = true;
+
+        if (hasD && hasA && hasW && hasS)
+        {
+            SetText(move, "Move those boots!");
+            SetMove = true;
+        }
+    }
+
+    public void CheckCollect()
+    {
+        if (hasCollect)
+        {
+            SetText(collect, "My favorite one");
+            SetCollect = true;
+        }
+    }
+
+    public void Checkjump()
+    {
+        if (Manager_Input.Instance.input.Player.Jump.WasPressedThisFrame())
+        {
+            hasJump = true;
+        }
+        if (hasJump)
+        {
+            SetText(jump, "Afraid of heights?");
+            SetJump = true;
+        }
+    }
+
+    public void CheckAttack()
+    {
+        if (Manager_Input.Instance.input.Player.Attack.WasPressedThisFrame())
+        {
+            hasAttack = true;
+        }
+        if (hasAttack)
+        {
+            SetText(attack, "Ran out of bullets, not options!");
+            SetAttack = true;
+        }
+
+    }
+    public void CheckDash()
+    {
+        if (Manager_Input.Instance.input.Player.Dash.WasPressedThisFrame())
+        {
+            hasDash = true;
+        }
+        if (hasDash)
+        {
+            SetText(dash, "Hold your horses, too fast !");
+            SetDash = true;
+        }
+
+    }
+
+    public void CheckShoot()
+    {
+        if (Manager_Input.Instance.input.Player.Shoot.WasPressedThisFrame())
+        {
+            hasShoot = true;
+        }
+        if (hasShoot)
+        {
+            SetText(shoot, "Say hello to my lil' friend!");
+            SetShoot = true;
+        }
+    }
+
+    public void CheckReload()
+    {
+        if (Manager_Input.Instance.input.Player.Reload.WasPressedThisFrame())
+        {
+            hasReload = true;
+        }
+        if (hasReload)
+        {
+            SetText(reload, "Always prepared to gamble !");
+            SetReloads = true;
+        }
+    }
+
+    public void GoDestroyTargets()
+    {
+        move.gameObject.SetActive(false);
+        jump.gameObject.SetActive(false);
+        reload.gameObject.SetActive(false);
+        attack.gameObject.SetActive(false);
+        shoot.gameObject.SetActive(false);
+        dash.gameObject.SetActive(false);
+        collect.gameObject.SetActive(false);
+
+        AllSet.gameObject.SetActive(true);
+        AllSet.color = Color.red;
+        AllSet.color = Color.white;
+        finishControls = true;
     }
 
     private void Update()
     {
-        if(!Tutorial1)
+        _TutorialTimer.text = Manager_Game.Instance.timer.ToString();
+
+        if (!SetMove) CheckMove();
+        if (!SetJump) Checkjump();
+        if (!SetAttack) CheckAttack();
+        if (!SetReloads) CheckReload();
+        if (!SetShoot) CheckShoot();
+        if (!SetDash) CheckDash();
+        if (!SetCollect) CheckCollect();
+
+
+        if(SetMove && SetJump && SetAttack && SetReloads && SetShoot && SetDash && SetCollect && !allSet)
         {
-            CheckMoves();
+            allSet = true;
         }
-    }
-
-    public void ReloadDice()
-    {
-
-    }
-
-    public void CheckAim()
-    {
-        if (Manager_Input.Instance.input.Player.Jump.WasPressedThisFrame())
+        if (allSet && !finishControls)
         {
-            Tutorial2 = true;
+            GoDestroyTargets();
+            _bulleye.SpawnBulleyes();
+            finishControls = true;
         }
+
+
+        FINISH();
     }
 
-    public void CheckMoves()
+    public void FINISH()
     {
-        if (Manager_Input.Instance.input.Player.Move.ReadValue<Vector2>().x < 0) hasMoved_A = true;
-        if (Manager_Input.Instance.input.Player.Move.ReadValue<Vector2>().x > 0) hasMoved_D = true;
-        if (Manager_Input.Instance.input.Player.Move.ReadValue<Vector2>().y > 0) hasMoved_S = true;
-        if (Manager_Input.Instance.input.Player.Move.ReadValue<Vector2>().y > 0) hasMoved_W = true;
-        if (Manager_Input.Instance.input.Player.Jump.WasPressedThisFrame()) hasJumped = true;
-
-        if (hasMoved_A && hasMoved_S && hasMoved_D && hasMoved_W && hasJumped)
+        if (Manager_Game.Instance.timeOut)
         {
-            hasMoved_A = false;
-            hasMoved_D = false;
-            hasMoved_S = false;
-            hasMoved_W = false;
-            hasJumped = false;
-            Tutorial1 = true;
+            Cursor.lockState = CursorLockMode.None;
+            Time.timeScale = 0f;
+            Manager_Input.Instance.SetInputToPause(false);
+
+            _Finish.gameObject.SetActive(true);
+            _FinishText.text = "Damn, thats too bad mijo...";
+        }
+        if (Manager_Game.Instance.enemyCount == 0)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Time.timeScale = 0f;
+            Manager_Input.Instance.SetInputToPause(false);
+
+            _HUD.gameObject.SetActive(false);
+            _Instructions.gameObject.SetActive(false);
+
+            _Finish.gameObject.SetActive(true);
+            _FinishText.text = "Thats how you do it compadre !";
+
         }
     }
 

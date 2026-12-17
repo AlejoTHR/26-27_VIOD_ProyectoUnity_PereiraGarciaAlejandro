@@ -6494,9 +6494,9 @@ GameObject:
   - component: {fileID: 1547756986040273470}
   - component: {fileID: 1490413177191055756}
   - component: {fileID: 3075492439606061171}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Target
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8406,8 +8406,12 @@ MonoBehaviour:
   _PiecesOriginalPosition: []
   _PiecesOriginalRotation: []
   TargetFace: {fileID: 523583208403485403}
+  AddDiceBlank: {fileID: 7066610684284893929, guid: 8ab6d3531d365144a83388de81ac0cb4, type: 3}
+  AddDiceFire: {fileID: 7066610684284893929, guid: de09a8225ea2eb3498acb99fc5785edf, type: 3}
   restoreTimer: 5
   restoreVelocityIndex: 0.2
+  DropChance: 10
+  alive: 0
 --- !u!1 &5229331296496484787
 GameObject:
   m_ObjectHideFlags: 0
@@ -14379,6 +14383,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 7551025e5b9bd2c4da34e03bb62512fc, type: 3}
       propertyPath: m_Name
       value: Target
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7551025e5b9bd2c4da34e03bb62512fc, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,12 +11,19 @@ public class TestTarget : MonoBehaviour
     public List<Quaternion> _PiecesOriginalRotation;
     public GameObject TargetFace;
 
-
+    public GameObject AddDiceBlank;
+    public GameObject AddDiceFire;
     public float restoreTimer;
     public float restoreVelocityIndex;
 
+    public int DropChance;
+    public bool alive;
+
+
+
     private void Start()
     {
+      
 
         parent_healthSys = GetComponentInParent<HealthSystem>();
         parent_collider = GetComponentInParent<BoxCollider>();
@@ -43,11 +49,32 @@ public class TestTarget : MonoBehaviour
 
 
     }
+
+    public void AddDiceAmount() 
+    {
+        if (Manager_Game.Instance != null)
+        {
+            int randChance = Random.Range(0, DropChance+1);
+            if (randChance >= (int)(DropChance * 0.75f))
+            {
+                Manager_Game.Instance._playerDices.dicePouch.Add(AddDiceFire);
+                Manager_Game.Instance._playerDices.CountDice();
+            }
+            else
+            {
+                Manager_Game.Instance._playerDices.dicePouch.Add(AddDiceBlank);
+                Manager_Game.Instance._playerDices.CountDice();
+
+            }
+        }
+    }
     public void DestroyTarget()
     {
         // WHEN DESTROYED
-        if (parent_healthSys.HealthCurrent <= 0 )
+        if (parent_healthSys.HealthCurrent <= 0)
         {
+            AddDiceAmount();
+
             // UN SET OTHERS
             TargetFace.gameObject.SetActive(false);
             parent_collider.enabled = false;
@@ -63,11 +90,15 @@ public class TestTarget : MonoBehaviour
 
                 _Pieces[i].gameObject.GetComponent<Rigidbody>().AddForce(new Vector3(Random.Range(-0.1f, 0.1f), Random.Range(-0.1f, 0.1f), Random.Range(-0.1f, 0.1f))); ;
             }
+            alive = true;
 
+
+            Manager_Game.Instance.enemyCount--;
+            
+            
             Destroy(parent_collider.gameObject, 10f);
         }
-    } 
-
+    }
 
     /*
     IEnumerator Restoring()
@@ -106,8 +137,11 @@ public class TestTarget : MonoBehaviour
     */
 
     private void Update()
-    {   
-        DestroyTarget();
+    {
+        if (!alive)
+        {
+            DestroyTarget();
+        }
     }
 
 
