@@ -16,6 +16,9 @@ public class UI_HUD : MonoBehaviour
     public RawImage _dicePanel;
     public Image _NextBulletPanel;
 
+    public float regluarFont;
+    public float smallFont;
+
 
     public void SetTextAmmo(int value, Color color)
     {
@@ -24,10 +27,22 @@ public class UI_HUD : MonoBehaviour
     }
     public void SetTextAmmountBlank(int value)
     {
+        if(value > 9)
+        {
+            _diceAmountBlank.fontSize = smallFont;
+        }
+        _diceAmountBlank.fontSize = regluarFont;
+
         _diceAmountBlank.text = value.ToString();
     }
     public void SetTextAmmountFie(int value)
     {
+        if (value > 9)
+        {
+            _diceAmountFire.fontSize = smallFont;
+        }
+        _diceAmountFire.fontSize = regluarFont;
+
         _diceAmountFire.text = value.ToString();
     }
 

@@ -112,7 +112,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 10, y: 5}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5916760675758253096
@@ -699,6 +699,8 @@ MonoBehaviour:
   _diceAmountFire: {fileID: 8337762640703273435}
   _dicePanel: {fileID: 4475608517327636761}
   _NextBulletPanel: {fileID: 7503559945683769831}
+  regluarFont: 24
+  smallFont: 12
 --- !u!1 &4538218849755147628
 GameObject:
   m_ObjectHideFlags: 0

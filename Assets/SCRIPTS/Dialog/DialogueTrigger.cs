@@ -11,6 +11,10 @@ public class Tutorial : MonoBehaviour
         Instance = this;
     }
 
+
+    public AudioSource audioSource;
+    public AudioClip yehaw;
+    public AudioClip ow;
     [Header("------Spawn Bulleyes------")]
     public BulleyeController _bulleye;
     public Image _Finish;
@@ -50,7 +54,12 @@ public class Tutorial : MonoBehaviour
     public bool SetDash;
     public bool SetCollect;
     public bool SetReloads;
-        
+
+
+    private void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
     public void SetText(TextMeshProUGUI text, string newText)
     {
         StartCoroutine(TextAnim(text, newText));
@@ -224,6 +233,11 @@ public class Tutorial : MonoBehaviour
 
             _Finish.gameObject.SetActive(true);
             _FinishText.text = "Damn, thats too bad mijo...";
+
+            audioSource.clip = ow;
+            Debug.Log("PLAY");
+            audioSource.Play();
+
         }
         if (Manager_Game.Instance.enemyCount == 0)
         {
@@ -237,6 +251,8 @@ public class Tutorial : MonoBehaviour
             _Finish.gameObject.SetActive(true);
             _FinishText.text = "Thats how you do it compadre !";
 
+            audioSource.clip = yehaw;
+            audioSource.Play();
         }
     }
 

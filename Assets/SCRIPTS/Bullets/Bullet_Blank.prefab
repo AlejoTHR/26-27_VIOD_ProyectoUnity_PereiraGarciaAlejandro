@@ -166,7 +166,7 @@ MonoBehaviour:
   DamageValue: 1
   KnockbackValue: 10
   detectionRadius: 0.4
-  diceSize: 20
+  diceSize: 12
   damageType: 0
   disappearTime: 5
   rb: {fileID: 0}

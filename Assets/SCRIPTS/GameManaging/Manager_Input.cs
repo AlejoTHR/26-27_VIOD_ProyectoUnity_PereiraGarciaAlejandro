@@ -17,6 +17,7 @@ public class Manager_Input : MonoBehaviour
         input = new InputSystem_Actions();
         input.Enable();
         Look = true;
+        Time.timeScale = 1f;
     }
 
     private void OnDestroy()
