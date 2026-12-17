@@ -33,3 +33,11 @@ https://pixabay.com/sound-effects/search/revolver/
 -Pixabay Fresound Community 
 Dice roll
 https://pixabay.com/sound-effects/film-special-effects-dice-95077/
+
+-ElevenLabs
+Yee Haw
+https://elevenlabs.io/sound-effects/yee-haw
+
+-MrStokes302
+Sad Crowd
+https://pixabay.com/sound-effects/people-aww-sfx-mrstokes302-422271/
